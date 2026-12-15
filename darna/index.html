@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دارنا — باقة العناية بالغسيل</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#FBF3E7;--teal:#0E4F52;--teal2:#2E8B8B;--orange:#D9611C;--ink:#23201E;--line:#E7DFD2;--white:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:'Cairo',system-ui,sans-serif;background:var(--cream);color:var(--ink);font-size:16px;line-height:1.75}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+.demo{background:var(--ink);color:#FBF3E7;font-size:12.5px;text-align:center;padding:8px 14px;line-height:1.5}
+.demo b{color:#F2A46B}
+header.top{background:var(--cream);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+.topin{display:flex;align-items:center;gap:14px;justify-content:space-between;padding:12px 0}
+.brand{display:flex;align-items:center;gap:10px}
+.brand svg{width:42px;height:42px;flex:none}
+.brand .n{font-weight:800;font-size:24px;color:var(--teal);line-height:1}
+.brand .t{font-size:11.5px;color:var(--orange);font-weight:600;line-height:1.2}
+nav.main{display:flex;gap:16px;font-size:14px;color:var(--teal);font-weight:600}
+nav.main a{padding:6px 0;border-bottom:2px solid transparent}
+nav.main a.on{border-color:var(--orange)}
+@media(max-width:640px){nav.main{display:none}}
+.strip{background:var(--teal);color:#FBF3E7;font-size:12.5px;font-weight:600;text-align:center;padding:7px 12px}
+.strip span{margin:0 8px;white-space:nowrap}
+.hero{padding:34px 0 10px;display:grid;gap:26px}
+@media(min-width:860px){.hero{grid-template-columns:1.05fr .95fr;align-items:center;padding:56px 0 30px}}
+h1{font-size:31px;line-height:1.35;color:var(--teal);font-weight:800;letter-spacing:-.2px}
+@media(min-width:860px){h1{font-size:44px}}
+.lead{font-size:17px;color:#4A4542;margin-top:14px}
+@media(min-width:860px){.lead{font-size:19px}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--orange);color:#fff;font-weight:800;font-size:17px;padding:15px 26px;border-radius:16px;border:0;width:100%;cursor:pointer}
+@media(min-width:560px){.btn{width:auto}}
+.btn.ghost{background:transparent;color:var(--teal);border:2px solid var(--teal);font-weight:600;font-size:15px;padding:12px 20px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;font-size:13.5px;color:var(--teal);font-weight:600}
+.trust b{color:var(--orange)}
+.panel{background:var(--white);border:1px solid var(--line);border-radius:24px;padding:22px}
+.photo{background:linear-gradient(160deg,#EFE4D2,#FBF3E7);border:1px dashed #CBBEA8;border-radius:24px;min-height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#8A7C68;font-size:13.5px;text-align:center;padding:24px}
+.photo svg{width:86px;height:86px;opacity:.9}
+section{padding:36px 0}
+h2{font-size:24px;color:var(--teal);font-weight:800;margin-bottom:6px}
+@media(min-width:860px){h2{font-size:30px}}
+.sub{color:#5C5652;font-size:15.5px;margin-bottom:22px}
+.grid3{display:grid;gap:14px}
+@media(min-width:760px){.grid3{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:18px}
+.card h3{font-size:17px;color:var(--teal);margin-bottom:6px}
+.card p{font-size:14.5px;color:#4A4542}
+.pain{background:#F3E7D6;border-radius:20px;padding:18px;font-size:15px;color:#5A4B3A;border-right:6px solid var(--orange)}
+.pain b{color:var(--teal);font-size:16.5px}
+.slot{display:inline-block;min-width:52px;text-align:center;border-bottom:2px dashed var(--orange);color:var(--orange);font-weight:800}
+.price-line{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:10px 0 2px}
+.price{font-size:30px;font-weight:800;color:var(--teal)}
+.price small{font-size:14px;font-weight:600;color:#6B625C}
+.rows{display:grid;gap:10px;margin-top:14px}
+.row{display:flex;gap:12px;justify-content:space-between;align-items:flex-start;background:var(--white);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.row .nm{font-weight:800;color:var(--teal);font-size:15.5px}
+.row .dt{font-size:13.5px;color:#5C5652}
+.row .vl{font-weight:800;color:var(--orange);white-space:nowrap;font-size:14px}
+.steps{counter-reset:s;display:grid;gap:12px;margin-top:8px}
+.step{display:flex;gap:14px;align-items:flex-start}
+.step .num{flex:none;width:34px;height:34px;border-radius:50%;background:var(--teal);color:var(--cream);display:grid;place-items:center;font-weight:800}
+.step p{font-size:15px;color:#3E3A37}
+.faq{display:grid;gap:10px}
+details{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+summary{font-weight:800;color:var(--teal);font-size:15.5px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--orange);font-weight:800}
+details[open] summary::after{content:"–"}
+details p{font-size:14.5px;color:#4A4542;margin-top:10px}
+.buybox{background:var(--white);border:2px solid var(--teal);border-radius:24px;padding:22px}
+.buybox .ln{display:flex;justify-content:space-between;font-size:14.5px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.buybox .ln.total{border:0;font-weight:800;font-size:17px;color:var(--teal);padding-top:12px}
+.policy{background:#F1F7F6;border:1px solid #CFE3E0;border-radius:20px;padding:18px;font-size:14.5px;color:#2C4A4B}
+.policy li{margin:0 18px 8px 0}
+footer{background:var(--teal);color:#E9F2F1;margin-top:30px;padding:30px 0 96px}
+footer .fg{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:center}
+footer a{color:#E9F2F1;font-size:14px;margin-left:14px}
+footer .small{font-size:12px;color:#A9C4C1;margin-top:14px;line-height:1.7}
+.sticky{position:fixed;inset-inline:0;bottom:0;background:var(--white);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:none;align-items:center;gap:12px;justify-content:space-between;z-index:40}
+.sticky.on{display:flex}
+.sticky .p{font-weight:800;color:var(--teal);font-size:17px}
+.sticky .btn{width:auto;padding:12px 22px;font-size:15.5px}
+.view{display:none}
+.view.on{display:block}
+.hide{display:none!important}
+.badge{display:inline-block;background:#E7F1EF;color:var(--teal);font-weight:800;font-size:12.5px;padding:4px 10px;border-radius:999px;margin-bottom:10px}
+.two{display:grid;gap:16px}
+@media(min-width:860px){.two{grid-template-columns:1fr 1fr;align-items:start}}
+</style>
+</head>
+<body>
+<div class="demo">بروتوتايب للعرض بس — مش المتجر الحقيقي. مفيش دفع ولا بيانات عملاء. <b>اللي بين خطين برتقالي مكانه فاضي لحد ما نقراه من صفحة المنتج في صفقة.</b></div>
+
+<header class="top">
+  <div class="wrap topin">
+    <a class="brand" href="#home">
+      <svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#0E4F52"/><path d="M60 262 L256 106 L452 262" stroke="#FBF3E7" stroke-width="52" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="124" y="290" width="264" height="140" rx="28" fill="#FBF3E7"/><path d="M256 318 l15 36 36 15 -36 15 -15 36 -15 -36 -36 -15 36 -15 Z" fill="#D9611C"/></svg>
+      <span><span class="n">دارنا</span><br><span class="t">من دارنا لدارك</span></span>
+    </a>
+    <nav class="main">
+      <a href="#home" class="on">الرئيسية</a>
+      <a href="#bundle">الباقة</a>
+      <a href="#how">إزاي بنشتغل</a>
+      <a href="#faq">أسئلة</a>
+    </nav>
+    <a href="#bundle" class="btn ghost" style="width:auto">شوف الباقة</a>
+  </div>
+</header>
+<div class="strip"><span>شحن لكل المحافظات</span><span>·</span><span>دفع عند الاستلام</span><span>·</span><span>استبدال لو وصلك تالف</span></div>
+
+<!-- ============ HOME ============ -->
+<main class="view on" id="v-home">
+  <div class="wrap">
+    <section class="hero">
+      <div>
+        <h1>هدوم نضيفة من أول غسلة.<br>من غير حساب مقادير.</h1>
+        <p class="lead">باقة العناية بالغسيل: كبسولة فيها المسحوق والمنعم، قرص بينضّف الغسالة نفسها، ومنديل بيمسك اللون اللي بيسيح قبل ما يبوّظ باقي الغسيل. تحطّي، وتنسي.</p>
+        <div class="cta-row">
+          <a href="#bundle" class="btn">شوف الباقة والسعر</a>
+          <a href="#how" class="btn ghost">إزاي بنشتغل</a>
+        </div>
+        <div class="trust"><span><b>✓</b> بتدفع عند الاستلام</span><span><b>✓</b> الشحن ظاهر قبل الفورم</span><span><b>✓</b> مفيش مراجعات مزيفة</span></div>
+      </div>
+      <div class="photo">
+        <svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#0E4F52"/><path d="M60 262 L256 106 L452 262" stroke="#FBF3E7" stroke-width="52" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="124" y="290" width="264" height="140" rx="28" fill="#FBF3E7"/><path d="M256 318 l15 36 36 15 -36 15 -15 36 -15 -36 -36 -15 36 -15 Z" fill="#D9611C"/></svg>
+        <div>صورة الباقة من صفحة المنتج في صفقة<br>(بتتحط هنا زي ما هي)</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>الغسلة اللي بتعطّلك كل يوم</h2>
+      <p class="sub">مش مشكلة غسالة. دي ٣ حاجات صغيرة بتجتمع في نفس الغسلة.</p>
+      <div class="grid3">
+        <div class="pain"><div><b>ريحة كمكمة</b><br>الهدوم بتطلع من الغسيل وريحتها وحشة، مع إنها اتغسلت.</div></div>
+        <div class="pain"><div><b>ألوان باهتة</b><br>قطعة واحدة غامقة بتلوّن الغسلة كلها بعد كام مرة.</div></div>
+        <div class="pain"><div><b>بهدلة المسحوق</b><br>معلقة زيادة، مسحوق بيتكتل، ومنعم بيتحسب بالبركة.</div></div>
+      </div>
+    </section>
+
+    <section id="how">
+      <h2>إزاي بنشتغل</h2>
+      <p class="sub">٣ خطوات، ومفيش مفاجآت في الآخر.</p>
+      <div class="steps">
+        <div class="step"><div class="num">١</div><p>تختار الباقة من الصفحة، والسعر والشحن قدامك قبل أي بيانات.</p></div>
+        <div class="step"><div class="num">٢</div><p>بنكلمك على واتساب نأكد العنوان والطلب — عشان مفيش طلب يروح مكان غلط.</p></div>
+        <div class="step"><div class="num">٣</div><p>الطلب يوصلك، تفتحه وتشوفه، وتدفع كاش. لو فيه حاجة تالفة، بنستبدلها.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>ليه دارنا</h2>
+      <div class="grid3">
+        <div class="card"><h3>باقة واحدة بتحل مشكلة واحدة</h3><p>مش كتالوج توهان. كل باقة بتحل حاجة بتتعبك كل أسبوع.</p></div>
+        <div class="card"><h3>السعر والشحن قبل الفورم</h3><p>بتعرف هتدفع كام قبل ما تدخل رقمك. مفيش رسوم تظهر في الآخر.</p></div>
+        <div class="card"><h3>صفر مراجعات مزيفة</h3><p>مفيش عدادات وهمية ولا تقييمات مش من ناس حقيقية. لما يبقى فيه مراجعة حقيقية، هتلاقيها هنا.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="panel two">
+        <div>
+          <span class="badge">الباقة الأولى</span>
+          <h2>باقة العناية بالغسيل</h2>
+          <p class="sub" style="margin-bottom:8px">كبسولات غسيل + أقراص تنظيف الغسالة + مناديل حماية الألوان.</p>
+          <div class="price-line"><span class="price"><span class="slot">السعر</span> ج.م</span><small>+ الشحن <span class="slot">؟</span> ج.م</small></div>
+          <a href="#bundle" class="btn" style="margin-top:14px">شوف تفاصيل الباقة</a>
+        </div>
+        <div class="rows" style="margin:0">
+          <div class="row"><div><div class="nm">كبسولات غسيل</div><div class="dt">للغسيل اليومي — كبسولة لكل غسلة</div></div><div class="vl"><span class="slot">العدد</span></div></div>
+          <div class="row"><div><div class="nm">أقراص تنظيف الغسالة</div><div class="dt">تشيل الدهون والرواسب من الحلة والدرج</div></div><div class="vl"><span class="slot">العدد</span></div></div>
+          <div class="row"><div><div class="nm">مناديل حماية الألوان</div><div class="dt">تتحط مع الغسلة اللي فيها ألوان مختلفة</div></div><div class="vl"><span class="slot">العدد</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <h2>أسئلة بتتكرر</h2>
+      <div class="faq">
+        <details><summary>بدفع إمتى؟</summary><p>كاش عند الاستلام. مفيش دفع أونلاين ولا بيانات كارت.</p></details>
+        <details><summary>بتوصل في كام يوم؟</summary><p>التوصيل <span class="slot">المدة</span> يوم عمل لكل المحافظات. بنكلمك على واتساب قبل الشحن.</p></details>
+        <details><summary>لو وصل تالف أو ناقص؟</summary><p>صوّره في نفس يوم الاستلام وابعتلنا على واتساب، وبنبعت البديل على حسابنا.</p></details>
+        <details><summary>الكبسولة بتنفع لأي غسالة؟</summary><p>للغسالات الأوتوماتيك. لو غسالتك عادية أو فوق أوتوماتيك، كلّمنا على واتساب قبل ما تطلب ونقولك المتاح.</p></details>
+      </div>
+    </section>
+  </div>
+</main>
+
+<!-- ============ BUNDLE ============ -->
+<main class="view" id="v-bundle">
+  <div class="wrap">
+    <section class="hero" style="padding-top:26px">
+      <div class="photo">
+        <svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#0E4F52"/><path d="M60 262 L256 106 L452 262" stroke="#FBF3E7" stroke-width="52" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="124" y="290" width="264" height="140" rx="28" fill="#FBF3E7"/><path d="M256 318 l15 36 36 15 -36 15 -15 36 -15 -36 -36 -15 36 -15 Z" fill="#D9611C"/></svg>
+        <div>صور الباقة الحقيقية من صفقة<br>(٣ صور: الباقة كاملة + كل منتج لوحده)</div>
+      </div>
+      <div>
+        <span class="badge">الباقة الأولى</span>
+        <h1 style="font-size:28px">باقة العناية بالغسيل</h1>
+        <p class="lead" style="font-size:16.5px">كل غسلة بتاخد منك نص ساعة تجهيز، وفي الآخر الهدوم طالعة ريحتها كمكمة والألوان باهتة؟ المشكلة مش في الغسالة ولا في المسحوق. المشكلة إن كل حاجة بتحط لوحدها، وبمقادير بالبركة.</p>
+        <div class="price-line"><span class="price"><span class="slot">السعر</span> ج.م</span><small>الشحن <span class="slot">؟</span> ج.م — ظاهر قبل ما تدخل بياناتك</small></div>
+        <a href="#order" class="btn" style="margin-top:12px">اطلب الباقة</a>
+        <div class="trust"><span><b>✓</b> كاش عند الاستلام</span><span><b>✓</b> توصيل <span class="slot">المدة</span> يوم</span><span><b>✓</b> استبدال لو تالف</span></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>٣ فوائد بتفرق في الغسلة</h2>
+      <div class="rows">
+        <div class="row"><div><div class="nm">غسلة واحدة، حبة واحدة</div><div class="dt">مش هتحسب معلقة مسحوق ولا منعم تاني. كبسولة في الحلة والغسالة تاخد شغلها — لا مسحوق بيتكتل ولا زيادة.</div></div></div>
+        <div class="row"><div><div class="nm">الألوان تفضل ألوان</div><div class="dt">منديل واحد مع الغسلة اللي فيها ألوان مختلفة بيمسك الصبغة اللي بتسيح من القطعة الغامقة قبل ما تلوّن الباقي.</div></div></div>
+        <div class="row"><div><div class="nm">الغسالة نفسها تبقى نضيفة</div><div class="dt">القرص بيشيل الدهون والرواسب اللي بتتجمع في الدرج والحلة — ودي اللي بتعمل ريحة العفن اللي بتلزق في الهدوم.</div></div></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>اللي جوه الباقة</h2>
+      <div class="rows">
+        <div class="row"><div><div class="nm">كبسولات غسيل</div><div class="dt">كبسولة واحدة لكل غسلة، للغسيل اليومي</div></div><div class="vl"><span class="slot">العدد</span> كبسولة</div></div>
+        <div class="row"><div><div class="nm">أقراص تنظيف الغسالة</div><div class="dt">لتنظيف الحلة والدرج من الدهون والرواسب</div></div><div class="vl"><span class="slot">العدد</span> قرص</div></div>
+        <div class="row"><div><div class="nm">مناديل حماية الألوان</div><div class="dt">تتحط مع الغسلة اللي فيها ألوان مختلفة</div></div><div class="vl"><span class="slot">العدد</span> منديل</div></div>
+      </div>
+      <p class="sub" style="margin-top:14px">الأسماء والأعداد بتتكتب زي ما هي في صفحة المنتج في صفقة، من غير أي تعديل.</p>
+    </section>
+
+    <section>
+      <h2>إزاي تستخدميها</h2>
+      <div class="steps">
+        <div class="step"><div class="num">١</div><p>كبسولة واحدة في حلة الغسالة قبل الهدوم.</p></div>
+        <div class="step"><div class="num">٢</div><p>منديل واحد مع الغسلة اللي فيها ألوان مختلفة.</p></div>
+        <div class="step"><div class="num">٣</div><p>قرص تنظيف الغسالة لوحدها من غير هدوم، كل <span class="slot">المدة</span>.</p></div>
+      </div>
+    </section>
+
+    <section id="order">
+      <div class="buybox">
+        <h2 style="font-size:22px">السعر والشحن</h2>
+        <div class="ln"><span>الباقة</span><span><span class="slot">السعر</span> ج.م</span></div>
+        <div class="ln"><span>الشحن</span><span><span class="slot">؟</span> ج.م</span></div>
+        <div class="ln total"><span>الإجمالي</span><span><span class="slot">الإجمالي</span> ج.م</span></div>
+        <p class="sub" style="margin:12px 0 0;font-size:14px">بتدفع كاش لما الطلب يوصلك. السعر اللي فوق هو اللي هتدفعه — مفيش رسوم بتظهر بعد الفورم.</p>
+        <a href="#" class="btn" style="margin-top:14px">اطلب الباقة</a>
+      </div>
+    </section>
+
+    <section>
+      <h2>أسئلة شائعة</h2>
+      <div class="faq">
+        <details open><summary>الباقة بتكفي كام غسلة؟</summary><p><span class="slot">عدد</span> غسلة. لو بتغسلي <span class="slot">عدد</span> مرات في الأسبوع، الباقة تكفيك <span class="slot">المدة</span>.</p></details>
+        <details><summary>الكبسولة بتنفع لأي غسالة؟</summary><p>للغسالات الأوتوماتيك. لو غسالتك عادية أو فوق أوتوماتيك، كلّمنا على واتساب قبل ما تطلب ونقولك المتاح.</p></details>
+        <details><summary>بدفع إمتى؟</summary><p>كاش عند الاستلام. مفيش دفع أونلاين ولا بيانات كارت.</p></details>
+        <details><summary>بتوصل في كام يوم؟</summary><p><span class="slot">المدة</span> يوم عمل لكل المحافظات. بنكلمك على واتساب نأكد الطلب قبل الشحن.</p></details>
+        <details><summary>لو وصل تالف أو ناقص؟</summary><p>صوّره في نفس يوم الاستلام وابعتلنا على واتساب، وبنبعت البديل على حسابنا.</p></details>
+        <details><summary>الريحة قوية؟ عندي حساسية</summary><p>الكبسولات معطرة. لو عندك حساسية من العطور، كلّمنا قبل الطلب ونجهزلك البديل المتاح.</p></details>
+      </div>
+    </section>
+
+    <section>
+      <h2>سياسة الاستبدال</h2>
+      <div class="policy">
+        <ul>
+          <li>وصل تالف أو ناقص؟ صوّره في نفس يوم الاستلام وابعته على واتساب، والبديل بيوصلك على حسابنا.</li>
+          <li>المنتج مقفول ومفتحش وعايز ترجعه؟ بنستقبله خلال ٣ أيام من الاستلام.</li>
+          <li>المنتج اللي اتفتح واتستخدم مش بيرجع — مينفعش نبيعه لحد تاني.</li>
+          <li>الاسترجاع بيتم بعد ما نستلم المنتج ونراجعه.</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fg">
+      <div class="brand"><svg viewBox="0 0 512 512" style="width:38px;height:38px"><rect width="512" height="512" rx="112" fill="#FBF3E7"/><path d="M60 262 L256 106 L452 262" stroke="#0E4F52" stroke-width="52" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="124" y="290" width="264" height="140" rx="28" fill="#0E4F52"/><path d="M256 318 l15 36 36 15 -36 15 -15 36 -15 -36 -36 -15 36 -15 Z" fill="#D9611C"/></svg><span><span class="n" style="color:#FBF3E7">دارنا</span><br><span class="t">من دارنا لدارك</span></span></div>
+      <div><a href="#bundle">الباقة</a><a href="#faq">أسئلة</a><a href="#">واتساب</a><a href="#">فيسبوك</a><a href="#">إنستجرام</a></div>
+    </div>
+    <div class="small">بروتوتايب للعرض — الأرقام والصور بتتحط من صفحة المنتج في صفقة قبل النشر. دفع عند الاستلام · شحن لكل المحافظات.</div>
+  </div>
+</footer>
+
+<div class="sticky" id="sticky"><div class="p"><span class="slot">السعر</span> ج.م</div><a href="#order" class="btn">اطلب الباقة</a></div>
+
+<script>
+function route(){
+  var h=(location.hash||'#home').replace('#','');
+  var b=(h==='bundle'||h==='order');
+  document.getElementById('v-home').classList.toggle('on',!b);
+  document.getElementById('v-bundle').classList.toggle('on',b);
+  document.getElementById('sticky').classList.toggle('on',b);
+  document.querySelectorAll('nav.main a').forEach(function(a){
+    a.classList.toggle('on',a.getAttribute('href')==='#'+(b?'bundle':'home'));
+  });
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);route();
+</script>
+</body>
+</html>
