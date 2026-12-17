@@ -1,6 +1,18 @@
 /* سكاكر — ديمو الطبقات. JS صغير: بيحدّث متغير واحد لكل قسم + ترتيب كروت الرف. */
 (function () {
   var hero = document.getElementById('hero');
+  var boxEl = document.querySelector('.box3d__inner');
+  var flapEl = boxEl ? boxEl.querySelector('.flap') : null;
+  var prods = boxEl ? Array.prototype.slice.call(boxEl.querySelectorAll('.prod')) : [];
+  var boxW = boxEl ? boxEl.clientWidth : 340;
+  var PROD = [
+    { t0: 0.24, td: 0.30, dx: -20, dy: -35, mdx: 1, mdy: -74, dz: 340, rz: -19, bx: -4, by: 6,  br: -7, bz: 10 },
+    { t0: 0.34, td: 0.30, dx: -30, dy: -23, mdx: -13, mdy: -41, dz: 200, rz: 13, bx: 2,  by: -4, br: 9,  bz: 8 },
+    { t0: 0.44, td: 0.30, dx: -18, dy: -39, mdx: -6, mdy: -81, dz: 380, rz: -11, bx: 0, by: 2,  br: -4, bz: 14 },
+    { t0: 0.54, td: 0.30, dx: 36, dy: -53, mdx: 31, mdy: -84, dz: -170, rz: 16, bx: 0, by: 8,  br: 11, bz: 6 },
+    { t0: 0.64, td: 0.30, dx: 26, dy: -34, mdx: 34, mdy: -53, dz: 120, rz: -7, bx: 0, by: -6, br: -9, bz: 12 }
+  ];
+  function ease(x) { return 1 - Math.pow(1 - x, 3); }
   var shelf = document.getElementById('shelf');
   var track = shelf.querySelector('.track');
   var stage = shelf.querySelector('.shelf__stage');
@@ -27,6 +39,7 @@
     baseLeft = stage.getBoundingClientRect().left + padLeft;
     var last = cards[cards.length - 1];
     shift = Math.max(0, -last.offsetLeft);
+    if (boxEl) boxW = boxEl.clientWidth;
   }
 
   function frame() {
@@ -35,6 +48,23 @@
     var hLen = hero.offsetHeight - vh;
     var hp = hLen > 0 ? clamp01(-hRect.top / hLen) : 0;
     hero.style.setProperty('--p', hp.toFixed(4));
+
+    // بوكس 3D: الغطا يفتح ويبعد، والمنتجات تطلع واحدة واحدة
+    var ft = clamp01((hp - 0.04) / 0.34);
+    if (flapEl) {
+      flapEl.style.transform = 'translateZ(' + (-90 * ft).toFixed(1) + 'px) rotateX(' + (-6 - 88 * ft).toFixed(1) + 'deg) rotateZ(' + (7 * ft).toFixed(1) + 'deg)';
+      flapEl.style.opacity = String(1 - Math.max(0, (ft - 0.7) / 0.3));
+    }
+    for (var k = 0; k < prods.length; k++) {
+      var P = PROD[k];
+      var e = ease(clamp01((hp - P.t0) / P.td));
+      var mx = (vw < 720 && P.mdx !== undefined) ? P.mdx : P.dx;
+      var my = (vw < 720 && P.mdy !== undefined) ? P.mdy : P.dy;
+      var dx = mx * boxW / 100, dy = my * boxW / 100;
+      prods[k].style.transform =
+        'translate3d(' + (P.bx + dx * e).toFixed(1) + 'px,' + (P.by + dy * e).toFixed(1) + 'px,' + (P.bz + (P.dz - P.bz) * e).toFixed(1) + 'px)' +
+        ' rotate(' + (P.br + P.rz * e).toFixed(1) + 'deg) scale(' + (1 + 0.06 * e).toFixed(3) + ')';
+    }
 
     // رف الحرارة
     var sRect = shelf.getBoundingClientRect();
