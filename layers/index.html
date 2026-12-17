@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سكاكر — ديمو الطبقات واختار حرارتك</title>
+<meta name="description" content="ديمو تصميم لصفحة سكاكر: هيرو بطبقات تتحرك مع السكرول، ورف اختار حرارتك. مش صفحة المتجر الرسمية.">
+<link rel="icon" href="assets/logo.jpg">
+<link rel="preload" href="assets/fonts/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/hero/box.webp" as="image">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="chrome">
+<div class="topbar">
+  <div class="topbar__inner">
+    <span>شحن مجاني فوق ٩٩٩ ج</span>
+    <span class="dot">•</span>
+    <span>توصيل ٥٩ دقيقة في التجمع الخامس والقاهرة الجديدة</span>
+    <span class="dot">•</span>
+    <span>الدفع عند الاستلام</span>
+  </div>
+</div>
+
+<header class="head">
+  <div class="wrap head__inner">
+    <a class="logo" href="https://www.skaker.shop/" aria-label="سكاكر">
+      <img src="assets/logo.jpg" alt="Skaker" width="64" height="64">
+    </a>
+    <nav class="nav">
+      <a href="https://www.skaker.shop/">الأكثر مبيعاً</a>
+      <a href="https://www.skaker.shop/">عروض اليوم</a>
+      <a href="https://www.skaker.shop/products/spicy-box">سبايسي بوكس</a>
+    </nav>
+    <a class="cart" href="https://www.skaker.shop/" aria-label="السلة">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M6 7h12l-1.2 11.2a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8Z"/><path d="M9 7a3 3 0 0 1 6 0"/>
+      </svg>
+      <span class="cart__count">1</span>
+    </a>
+  </div>
+</header>
+</div>
+
+<main>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="hero">
+    <div class="hero__stage">
+
+      <div class="hero__layer glow"></div>
+
+      <div class="hero__layer word" aria-hidden="true">SPICY</div>
+
+      <div class="hero__layer copy">
+        <p class="eyebrow">سناكس مستوردة • القاهرة والجيزة</p>
+        <h1 class="hero__title">افتح <span>البوكس</span></h1>
+        <p class="hero__sub">اسحب لتحت والبوكس بيكبر واللي جواه بيطلعلك.</p>
+      </div>
+
+      <div class="hero__layer pack2">
+        <img src="assets/cards/veryhot.webp" alt="" width="640" height="501" aria-hidden="true">
+      </div>
+
+      <div class="hero__layer pack">
+        <img src="assets/hero/pack3x.webp" alt="بولداك 3X" width="820" height="656">
+      </div>
+
+      <div class="hero__layer box">
+        <img src="assets/hero/box.webp" alt="سبايسي بوكس" width="900" height="1053">
+      </div>
+
+      <div class="hero__layer fg" aria-hidden="true">
+        <img src="assets/hero/pack3x.webp" alt="" width="820" height="656">
+      </div>
+
+      <div class="hero__layer embers" aria-hidden="true">
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
+
+      <div class="hero__layer cta">
+        <a class="btn btn--pink" href="https://www.skaker.shop/products/spicy-box">اشتري سبايسي بوكس · 549 ج</a>
+        <a class="btn btn--ghost" href="#shelf">اختار حرارتك</a>
+        <p class="cta__note">الحد الأدنى للطلب 499 ج · الدفع عند الاستلام متاح</p>
+      </div>
+
+      <div class="hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg><span>اسحب</span></div>
+    </div>
+  </section>
+
+  <!-- ============ SHELF ============ -->
+  <section class="shelf" id="shelf">
+    <div class="shelf__stage">
+      <div class="shelf__bg" aria-hidden="true"></div>
+
+      <div class="shelf__head wrap">
+        <p class="eyebrow">من الخفيف للجنون</p>
+        <h2 class="shelf__title">اختار <span>حرارتك</span></h2>
+        <p class="shelf__sub">خمس درجات. كل درجة منتج حقيقي من سكاكر بسعره النهارده.</p>
+      </div>
+
+      <div class="shelf__levelwrap" aria-hidden="true">
+        <span class="shelf__level" data-i="0">خفيف</span>
+        <span class="shelf__levelnum">01 / 05</span>
+      </div>
+
+      <div class="track">
+
+        <article class="card" style="--i:0">
+          <div class="card__top"><span class="card__step">درجة 1</span><span class="card__heat"><i class="on"></i><i></i><i></i><i></i><i></i></span></div>
+          <div class="card__stage"><div class="card__img"><img src="assets/cards/mild.webp" alt="بولداك كريم كاربونارا" width="640" height="503" loading="lazy"></div></div>
+          <div class="card__body"><h3 class="card__name">بولداك كريم كاربونارا</h3>
+          <p class="card__en">CREAM CARBONARA · 140G</p></div>
+          <div class="card__foot">
+            <span class="card__price">117 <small>ج</small></span>
+            <a class="card__link" href="https://www.skaker.shop/products/Samyang-Cream-Carbonara-Ramen-140-gm-954740">شوف المنتج</a>
+          </div>
+        </article>
+
+        <article class="card" style="--i:1">
+          <div class="card__top"><span class="card__step">درجة 2</span><span class="card__heat"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
+          <div class="card__stage"><div class="card__img"><img src="assets/cards/medium.webp" alt="بولداك تشيز" width="640" height="480" loading="lazy"></div></div>
+          <div class="card__body"><h3 class="card__name">بولداك تشيز</h3>
+          <p class="card__en">BULDAK CHEESE · 140G</p></div>
+          <div class="card__foot">
+            <span class="card__price">115 <small>ج</small></span>
+            <a class="card__link" href="https://www.skaker.shop/products/Samyang-Buldak-Cheese-Hot-Chicken-Flavor-Ramen-469061">شوف المنتج</a>
+          </div>
+        </article>
+
+        <article class="card" style="--i:2">
+          <div class="card__top"><span class="card__step">درجة 3</span><span class="card__heat"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+          <div class="card__stage"><div class="card__img"><img src="assets/cards/hot.webp" alt="بولداك هوت تشيكن الأصلي" width="640" height="558" loading="lazy"></div></div>
+          <div class="card__body"><h3 class="card__name">بولداك هوت تشيكن الأصلي</h3>
+          <p class="card__en">HOT CHICKEN · 140G</p></div>
+          <div class="card__foot">
+            <span class="card__price">120 <small>ج</small></span>
+            <a class="card__link" href="https://www.skaker.shop/products/Samyang-Hot-Chicken-Korean-Ramen-Noodles-140-gm-681261">شوف المنتج</a>
+          </div>
+        </article>
+
+        <article class="card" style="--i:3">
+          <div class="card__top"><span class="card__step">درجة 4</span><span class="card__heat"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
+          <div class="card__stage"><div class="card__img"><img src="assets/cards/veryhot.webp" alt="بولداك هابانيرو لايم" width="640" height="501" loading="lazy"></div></div>
+          <div class="card__body"><h3 class="card__name">بولداك هابانيرو لايم</h3>
+          <p class="card__en">HABANERO LIME · 135G</p></div>
+          <div class="card__foot">
+            <span class="card__price">120 <small>ج</small></span>
+            <a class="card__link" href="https://www.skaker.shop/products/XTREME-Spicy-Habanero-Chicken-Ramen-995654">شوف المنتج</a>
+          </div>
+        </article>
+
+        <article class="card card--max" style="--i:4">
+          <div class="card__top"><span class="card__step">درجة 5</span><span class="card__heat"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
+          <div class="card__stage"><div class="card__img"><img src="assets/cards/extreme.webp" alt="بولداك 3X" width="640" height="512" loading="lazy"></div></div>
+          <div class="card__body"><h3 class="card__name">بولداك 3X</h3>
+          <p class="card__en">3X SPICY · 140G</p></div>
+          <div class="card__foot">
+            <span class="card__price">113 <small>ج</small></span>
+            <a class="card__link" href="https://www.skaker.shop/products/Samyang-Buldak-3x-Spicy-Hot-Chicken-Flavor-Ramen-140-gm-503889">شوف المنتج</a>
+          </div>
+        </article>
+
+        <div class="track__spacer" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__inner">
+    <div class="foot__brand">
+      <img src="assets/logo.jpg" alt="Skaker" width="56" height="56">
+      <div>
+        <strong>سكاكر</strong>
+        <p>سناكس وحلويات مستوردة في القاهرة والجيزة.</p>
+      </div>
+    </div>
+    <ul class="foot__links">
+      <li><a href="https://www.skaker.shop/">المتجر</a></li>
+      <li><a href="https://www.skaker.shop/products/spicy-box">سبايسي بوكس</a></li>
+      <li><a href="https://www.skaker.shop/products/Samyang-Buldak-3x-Spicy-Hot-Chicken-Flavor-Ramen-140-gm-503889">بولداك 3X</a></li>
+    </ul>
+  </div>
+  <div class="wrap foot__note">
+    <p>ديمو تصميم — مش صفحة المتجر الرسمية. الأسعار والأسماء من skaker.shop بتاريخ ١٧ ديسمبر ٢٠٢٦.</p>
+  </div>
+</footer>
+
+<script src="app.js" defer></script>
+</body>
+</html>
