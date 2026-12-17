@@ -2,16 +2,25 @@
 (function () {
   var hero = document.getElementById('hero');
   var boxEl = document.querySelector('.box3d__inner');
-  var flapEl = boxEl ? boxEl.querySelector('.flap') : null;
-  var prods = boxEl ? Array.prototype.slice.call(boxEl.querySelectorAll('.prod')) : [];
+  var lidEl = boxEl ? boxEl.querySelector('.boxlid') : null;
+  var wraps = boxEl ? Array.prototype.slice.call(boxEl.querySelectorAll('.prodwrap')) : [];
+  var imgs = wraps.map(function (w) { return w.querySelector('.prod'); });
+  var shs = wraps.map(function (w) { return w.querySelector('.sh'); });
   var boxW = boxEl ? boxEl.clientWidth : 340;
+  var PERSP = 1100;
+  var PERSP = 1100;
+  var PERSP = 1100;
   var PROD = [
-    { t0: 0.24, td: 0.30, dx: -20, dy: -35, mdx: 1, mdy: -74, dz: 340, rz: -19, bx: -4, by: 6,  br: -7, bz: 10 },
-    { t0: 0.34, td: 0.30, dx: -30, dy: -23, mdx: -13, mdy: -41, dz: 200, rz: 13, bx: 2,  by: -4, br: 9,  bz: 8 },
-    { t0: 0.44, td: 0.30, dx: -18, dy: -39, mdx: -6, mdy: -81, dz: 380, rz: -11, bx: 0, by: 2,  br: -4, bz: 14 },
-    { t0: 0.54, td: 0.30, dx: 36, dy: -53, mdx: 31, mdy: -84, dz: -170, rz: 16, bx: 0, by: 8,  br: 11, bz: 6 },
-    { t0: 0.64, td: 0.30, dx: 26, dy: -34, mdx: 34, mdy: -53, dz: 120, rz: -7, bx: 0, by: -6, br: -9, bz: 12 }
+    { t0: 0.14, td: 0.34, tx: -0.508, ty: -0.574, dz: 300, rz: -17, sc: 1.06, mtx: 0.13, mty: -0.67, mdz: 240, mrz: -14 },
+    { t0: 0.24, td: 0.34, tx: -0.174, ty: -0.459, dz: 150, rz: 13, sc: 1.03, mtx: 0.245, mty: -0.805, mdz: 130, mrz: 11 },
+    { t0: 0.34, td: 0.34, tx: 0.266, ty: -0.807, dz: 360, rz: -9, sc: 1.08, mtx: 0.47, mty: -1.04, mdz: 280, mrz: -7 },
+    { t0: 0.44, td: 0.34, tx: 0.869, ty: -0.328, dz: -170, rz: 15, sc: 0.94, mtx: 0.865, mty: -0.65, mdz: -140, mrz: 13 },
+    { t0: 0.54, td: 0.34, tx: 1.264, ty: -0.320, dz: 90, rz: -13, sc: 1.02, mtx: 1.028, mty: -0.45, mdz: 80, mrz: -11 }
   ];
+
+
+  var REST = [[0.155,0.05],[0.315,0.09],[0.475,0.03],[0.635,0.07],[0.805,0.04]];
+
   function ease(x) { return 1 - Math.pow(1 - x, 3); }
   var shelf = document.getElementById('shelf');
   var track = shelf.querySelector('.track');
@@ -49,21 +58,34 @@
     var hp = hLen > 0 ? clamp01(-hRect.top / hLen) : 0;
     hero.style.setProperty('--p', hp.toFixed(4));
 
-    // بوكس 3D: الغطا يفتح ويبعد، والمنتجات تطلع واحدة واحدة
-    var ft = clamp01((hp - 0.04) / 0.34);
-    if (flapEl) {
-      flapEl.style.transform = 'translateZ(' + (-90 * ft).toFixed(1) + 'px) rotateX(' + (-6 - 88 * ft).toFixed(1) + 'deg) rotateZ(' + (7 * ft).toFixed(1) + 'deg)';
-      flapEl.style.opacity = String(1 - Math.max(0, (ft - 0.7) / 0.3));
+    // بوكس 3D: الغطا يتفك ويبعد، والمنتجات الخمسة تطلع واحدة واحدة
+    var ft = clamp01((hp - 0.02) / 0.30);
+    if (lidEl) {
+      lidEl.style.transform = 'translateZ(' + (-30 - 95 * ft).toFixed(1) + 'px)' +
+        ' rotateX(' + (4 * ft).toFixed(2) + 'deg) rotateZ(' + (0.6 * ft).toFixed(2) + 'deg)';
+      lidEl.style.opacity = (1 - 0.18 * ft).toFixed(2);
     }
-    for (var k = 0; k < prods.length; k++) {
+    var mob = vw < 720;
+    for (var k = 0; k < wraps.length; k++) {
       var P = PROD[k];
-      var e = ease(clamp01((hp - P.t0) / P.td));
-      var mx = (vw < 720 && P.mdx !== undefined) ? P.mdx : P.dx;
-      var my = (vw < 720 && P.mdy !== undefined) ? P.mdy : P.dy;
-      var dx = mx * boxW / 100, dy = my * boxW / 100;
-      prods[k].style.transform =
-        'translate3d(' + (P.bx + dx * e).toFixed(1) + 'px,' + (P.by + dy * e).toFixed(1) + 'px,' + (P.bz + (P.dz - P.bz) * e).toFixed(1) + 'px)' +
-        ' rotate(' + (P.br + P.rz * e).toFixed(1) + 'deg) scale(' + (1 + 0.06 * e).toFixed(3) + ')';
+      var raw = clamp01((hp - P.t0) / P.td);
+      var e = ease(raw);
+      var dzv = mob ? P.mdz : P.dz;
+      var tX = (mob ? P.mtx : P.tx) * boxW;
+      var tY = (mob ? P.mty : P.ty) * boxW;
+      var comp = (PERSP - dzv) / PERSP;
+      var dxv = (tX - REST[k][0] * boxW) * comp;
+      var dyv = (tY - REST[k][1] * boxW) * comp;
+      var rzv = mob ? P.mrz : P.rz;
+      var tz = 8 + (dzv - 8) * e;
+      wraps[k].style.transform =
+        'translate3d(' + (dxv * e).toFixed(1) + 'px,' + (dyv * e).toFixed(1) + 'px,' + tz.toFixed(1) + 'px)' +
+        ' rotate(' + (rzv * e).toFixed(1) + 'deg) scale(' + (1 + (P.sc - 1) * e).toFixed(3) + ')';
+      wraps[k].style.zIndex = String(10 + k);
+      var br = 0.90 + 0.10 * e;
+      imgs[k].style.filter = 'brightness(' + br.toFixed(3) + ') drop-shadow(0 18px 26px rgba(0,0,0,.55))';
+      var shp = clamp01((raw - 0.02) / 0.45);
+      shs[k].style.opacity = (shp * (1 - 0.35 * e)).toFixed(2);
     }
 
     // رف الحرارة
