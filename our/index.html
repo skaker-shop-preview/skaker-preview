@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>سكاكر · سناكس مستوردة</title>
+<meta name="description" content="سكاكر: سناكس مستوردة من كوريا وأمريكا وإيطاليا. كل اللي بتحبه من بره، على بابك.">
+<link rel="icon" href="mark.webp">
+<style>
+@font-face{font-family:'Cairo';src:url('cairo-ar.woff2') format('woff2');font-weight:400 900;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Cairo';src:url('cairo-lat.woff2') format('woff2');font-weight:400 900;font-display:swap}
+@font-face{font-family:'Space Grotesk';src:url('sg.woff2') format('woff2');font-weight:500 700;font-display:swap}
+
+:root{
+  --navy:#0a0618; --navy2:#120a26; --pink:#ff3c92; --purple:#8b5cff; --lime:#b8ff3c;
+  --cream:#fff6e9; --dim:#b7adc9; --line:rgba(255,246,233,.12);
+  --r:18px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--navy);color:var(--cream);font-family:'Cairo',system-ui,sans-serif;overflow-x:hidden;
+  -webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+.lat{font-family:'Space Grotesk',sans-serif}
+.num{font-family:'Space Grotesk',sans-serif;font-weight:700;letter-spacing:-.02em}
+
+/* ---------- ticker ---------- */
+.tick{background:var(--pink);color:#2a0417;font-weight:800;font-size:.78rem;overflow:hidden;white-space:nowrap;
+  padding:.42rem 0;position:relative;z-index:60}
+.tick-t{display:inline-flex;gap:2.4rem;animation:mv 26s linear infinite;padding-inline-start:2.4rem}
+.tick-t span{display:inline-flex;align-items:center;gap:.5rem}
+@keyframes mv{to{transform:translateX(50%)}}
+
+/* ---------- header ---------- */
+.hdr{position:sticky;top:0;z-index:55;background:rgba(10,6,24,.82);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line)}
+.hdr-in{display:flex;align-items:center;gap:1rem;padding:.7rem 0}
+.plaque{background:var(--cream);border-radius:14px;padding:.42rem .8rem;display:flex;align-items:center;gap:.5rem}
+.plaque img{height:26px;width:auto}
+.nav{display:flex;gap:.35rem;margin-inline-start:auto;align-items:center}
+.nav a{font-size:.86rem;font-weight:700;color:var(--dim);padding:.42rem .8rem;border-radius:999px;transition:.2s}
+.nav a:hover,.nav a.on{color:var(--navy);background:var(--cream)}
+.cart{width:38px;height:38px;border-radius:50%;background:var(--cream);color:var(--navy);display:grid;place-items:center;
+  position:relative;font-weight:800;margin-inline-start:.4rem}
+.cart::before{content:'';width:14px;height:11px;border:2px solid var(--navy);border-radius:2px 2px 4px 4px}
+.cart b{position:absolute;top:-4px;inset-inline-end:-4px;background:var(--pink);color:#fff;font-size:.62rem;
+  min-width:17px;height:17px;border-radius:999px;display:grid;place-items:center;padding:0 3px}
+
+/* ---------- shared type ---------- */
+h1,h2,h3{margin:0;line-height:1.12;letter-spacing:-.01em}
+.eyebrow{font-size:.74rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--pink)}
+.h2{font-size:clamp(1.9rem,5.4vw,4rem);font-weight:900}
+.h2 em{font-style:normal;color:var(--pink)}
+.lede{color:var(--dim);font-size:clamp(.92rem,1.6vw,1.05rem);line-height:1.8;max-width:46ch}
+.btn{display:inline-flex;align-items:center;gap:.5rem;border:0;border-radius:999px;padding:.85rem 1.7rem;
+  font-family:'Cairo',sans-serif;font-weight:800;font-size:.95rem;cursor:pointer;transition:.18s}
+.btn-p{background:linear-gradient(100deg,var(--pink),var(--purple));color:#fff;
+  box-shadow:0 12px 34px rgba(255,60,146,.32)}
+.btn-p:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(255,60,146,.45)}
+.btn-y{background:#ffd400;color:#2a0417}
+.btn-y:hover{transform:translateY(-2px)}
+.btn-g{background:transparent;color:var(--cream);border:1.5px solid var(--line)}
+.btn-g:hover{border-color:var(--cream)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;height:230vh}
+.hero-in{position:sticky;top:0;height:100svh;display:flex;align-items:center;overflow:hidden}
+.glow{position:absolute;inset-inline-start:50%;top:46%;width:min(78vw,760px);aspect-ratio:1;transform:translate(50%,-50%);
+  background:radial-gradient(circle at 50% 50%,rgba(255,60,146,.34),rgba(139,92,255,.2) 42%,transparent 68%);
+  filter:blur(24px);pointer-events:none}
+.ghost{position:absolute;top:6%;inset-inline-start:50%;transform:translateX(50%) scale(calc(.86 + var(--p)*.24));
+  font-size:clamp(5rem,24vw,17rem);font-weight:900;line-height:.78;white-space:nowrap;color:transparent;
+  -webkit-text-stroke:2px rgba(255,246,233,.14);pointer-events:none;z-index:0;will-change:transform}
+.hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:2rem}
+.hero-grid>*{min-width:0}
+.hero-copy{display:flex;flex-direction:column;gap:1rem;align-items:flex-start}
+.hero-h{font-size:clamp(1.7rem,4vw,3.2rem);font-weight:900;line-height:1.12;max-width:100%;overflow-wrap:break-word}
+.hero-h b{color:var(--pink)}
+.hero-btns{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.4rem}
+.stage{position:relative;display:grid;place-items:center;
+  transform:translateY(calc(var(--p) * -42px)) scale(calc(.92 + var(--p)*.12));will-change:transform}
+.stage img{width:min(430px,74vw);filter:drop-shadow(0 40px 70px rgba(0,0,0,.6));
+  -webkit-mask-image:radial-gradient(ellipse 74% 74% at 50% 50%,#000 58%,transparent 92%);
+  mask-image:radial-gradient(ellipse 74% 74% at 50% 50%,#000 58%,transparent 92%)}
+.stage .tag{position:absolute;bottom:2%;background:rgba(10,6,24,.72);border:1px solid var(--line);
+  border-radius:999px;padding:.4rem 1rem;font-size:.78rem;font-weight:800;backdrop-filter:blur(6px)}
+.scroll-hint{position:absolute;bottom:1.2rem;inset-inline-start:50%;transform:translateX(50%);color:var(--dim);
+  font-size:.76rem;display:flex;flex-direction:column;align-items:center;gap:.3rem;z-index:3}
+.scroll-hint i{width:1px;height:26px;background:linear-gradient(var(--pink),transparent)}
+
+/* ---------- drum ---------- */
+.drum{position:relative;height:300vh}
+.drum-in{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;
+  gap:.8rem;overflow:hidden;padding:5.4rem 0 2rem}
+.drum-head{text-align:center;flex:none}
+.drum-list{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.05rem;
+  flex:none;will-change:transform}
+.drum-list .w{font-size:clamp(1.25rem,3.5vw,2.6rem);font-weight:900;line-height:1.22;color:rgba(255,246,233,.14);
+  transition:color .18s,transform .18s;display:flex;align-items:baseline;gap:.7rem;white-space:nowrap}
+.drum-list .w small{font-family:'Space Grotesk',sans-serif;font-size:.32em;letter-spacing:.2em;opacity:.55;font-weight:500}
+.drum-list .w.on{color:var(--pink);transform:scale(1.04)}
+.drum-list .w.on2{color:var(--purple)}
+.drum-note{text-align:center;color:var(--dim);font-size:.8rem;flex:none}
+
+/* ---------- depth products ---------- */
+.shelf{padding:clamp(3rem,7vw,6rem) 0 clamp(2rem,5vw,4rem);position:relative}
+.shelf-head{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;margin-bottom:2rem}
+.depth{perspective:1400px;display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.pcard{background:linear-gradient(180deg,rgba(255,246,233,.07),rgba(255,246,233,.02));
+  border:1px solid var(--line);border-radius:var(--r);padding:.85rem;display:flex;flex-direction:column;gap:.55rem;
+  transform-style:preserve-3d;will-change:transform;
+  transform:translateZ(calc(var(--d,0) * -260px)) rotateY(calc(var(--d,0) * -9deg)) scale(calc(1 - var(--d,0)*.14));
+  opacity:calc(1 - var(--d,0)*.95);transition:transform .1s linear,border-color .2s}
+.pcard:hover{border-color:rgba(255,60,146,.5)}
+.pcard .ph{aspect-ratio:1;display:grid;place-items:center;background:radial-gradient(circle at 50% 60%,rgba(139,92,255,.22),transparent 70%);
+  border-radius:12px}
+.pcard .ph img{width:78%;filter:drop-shadow(0 12px 22px rgba(0,0,0,.5))}
+.pcard .nm{font-size:.86rem;font-weight:800;line-height:1.35}
+.pcard .or{font-size:.7rem;color:var(--dim)}
+.pcard .pr{display:flex;align-items:baseline;gap:.45rem;margin-top:auto}
+.pcard .pr b{font-size:1.06rem;color:var(--lime)}
+.pcard .pr s{color:var(--dim);font-size:.76rem;opacity:.7}
+.pcard .add{border:1px solid var(--line);border-radius:999px;padding:.4rem;font-family:'Cairo',sans-serif;font-weight:800;
+  font-size:.76rem;color:var(--cream);background:transparent;cursor:pointer;transition:.18s}
+.pcard .add:hover{background:var(--pink);border-color:var(--pink);color:#fff}
+
+/* ---------- giant band ---------- */
+.band{position:relative;height:170vh;overflow:hidden}
+.band-in{position:sticky;top:0;height:100svh;display:grid;place-items:center;overflow:hidden}
+.band-word{position:absolute;font-size:clamp(3.4rem,15vw,12rem);font-weight:900;line-height:.9;white-space:nowrap;
+  color:transparent;-webkit-text-stroke:2px rgba(255,60,146,.42);
+  transform:translateX(calc(var(--p) * 26vw));will-change:transform}
+.band-word.solid{color:rgba(255,246,233,.06);-webkit-text-stroke:0}
+.band-imgs{position:relative;display:flex;gap:1.4rem;align-items:center;z-index:2;
+  transform:translateX(calc(var(--p) * -16vw))}
+.band-imgs img{width:clamp(84px,11vw,150px);filter:drop-shadow(0 26px 40px rgba(0,0,0,.65))}
+.band-copy{position:absolute;bottom:14%;text-align:center;width:100%;z-index:3}
+.band-copy p{color:var(--dim);font-size:.95rem;margin:.5rem 0 0}
+
+/* ---------- boxes ---------- */
+.boxes{padding:clamp(3rem,7vw,6rem) 0}
+.boxrow{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-top:2rem}
+.bcard{position:relative;border-radius:24px;overflow:hidden;border:1px solid var(--line);
+  background:linear-gradient(160deg,rgba(139,92,255,.18),rgba(255,60,146,.08));
+  display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:.6rem;padding:1.2rem}
+.bcard img{width:100%;filter:drop-shadow(0 24px 40px rgba(0,0,0,.6))}
+.bcard .save{position:absolute;top:1rem;inset-inline-start:1rem;background:var(--lime);color:#12200a;
+  font-weight:900;font-size:.74rem;border-radius:999px;padding:.3rem .8rem}
+.bcard h3{font-size:clamp(1.15rem,2.4vw,1.6rem);font-weight:900}
+.bcard p{color:var(--dim);font-size:.84rem;line-height:1.7;margin:.35rem 0 .8rem}
+.bcard .pr{display:flex;align-items:baseline;gap:.5rem;margin-bottom:.8rem}
+.bcard .pr b{font-size:1.5rem;color:var(--cream)}
+.bcard .pr s{color:var(--dim);font-size:.84rem}
+
+/* ---------- origins ---------- */
+.origins{padding:clamp(2rem,5vw,4rem) 0 clamp(3rem,7vw,6rem)}
+.ogrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2rem}
+.otile{position:relative;border-radius:22px;overflow:hidden;min-height:clamp(210px,26vw,330px);display:flex;
+  align-items:flex-end;padding:1.1rem;border:1px solid var(--line)}
+.otile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55;
+  transform:scale(1.06);transition:transform .5s,opacity .3s}
+.otile:hover img{transform:scale(1.14);opacity:.72}
+.otile .txt{position:relative;z-index:2}
+.otile h3{font-size:1.2rem;font-weight:900}
+.otile span{font-size:.76rem;color:var(--cream);opacity:.8}
+
+/* ---------- cta ---------- */
+.cta{padding:clamp(3rem,7vw,5.5rem) 0;text-align:center;position:relative;overflow:hidden}
+.cta::before{content:'';position:absolute;inset-inline-start:50%;top:50%;width:min(90vw,700px);aspect-ratio:2/1;
+  transform:translate(50%,-50%);background:radial-gradient(circle,rgba(255,60,146,.28),transparent 66%);filter:blur(30px)}
+.cta-in{position:relative;z-index:2}
+.cta-btns{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;margin-top:1.4rem}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--line);padding:2.2rem 0 2.6rem;color:var(--dim);font-size:.8rem}
+.ft{display:flex;justify-content:space-between;gap:1.4rem;flex-wrap:wrap;align-items:center}
+.ft-l{display:flex;align-items:center;gap:.8rem}
+.disc{margin-top:1.2rem;font-size:.74rem;opacity:.65}
+
+/* ---------- reveal ---------- */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .6s cubic-bezier(.2,.7,.3,1),transform .6s cubic-bezier(.2,.7,.3,1)}
+.rv.in{opacity:1;transform:none}
+
+/* ---------- responsive ---------- */
+@media(max-width:900px){
+  .hero{height:200vh}
+  .hero-grid{grid-template-columns:1fr;gap:1rem;text-align:center;justify-items:center}
+  .hero-copy{align-items:center}
+  .nav a{display:none}
+  .depth{grid-template-columns:repeat(2,1fr)}
+  .boxrow{grid-template-columns:1fr}
+  .ogrid{grid-template-columns:1fr}
+  .bcard{grid-template-columns:1fr 1.1fr}
+}
+@media(max-width:560px){
+  .ghost{top:44%;font-size:clamp(3.4rem,26vw,7rem);-webkit-text-stroke:1.5px rgba(255,246,233,.1)}
+  .stage img{width:min(300px,70vw)}
+  .hdr-in{gap:.5rem}
+  .plaque img{height:22px}
+  .shelf-head{flex-direction:column;align-items:flex-start}
+  .band-imgs{gap:.7rem}
+}
+@media(prefers-reduced-motion:reduce){
+  .tick-t{animation:none}
+  .ghost,.stage,.pcard,.band-word,.band-imgs,.drum-list{transform:none!important}
+  .pcard{opacity:1}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<div class="tick"><div class="tick-t">
+  <span>توصيل القاهرة والجيزة</span><span>◆</span><span>كاش أو كارت</span><span>◆</span><span>منتجات أصلية ١٠٠٪</span><span>◆</span><span>الحد الأدنى ٤٩٩ ج.م</span><span>◆</span>
+  <span>توصيل القاهرة والجيزة</span><span>◆</span><span>كاش أو كارت</span><span>◆</span><span>منتجات أصلية ١٠٠٪</span><span>◆</span><span>الحد الأدنى ٤٩٩ ج.م</span><span>◆</span>
+</div></div>
+
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <a class="plaque" href="#top"><img src="logo.webp" alt="سكاكر"></a>
+    <nav class="nav">
+      <a href="#shelf" class="on">المحل</a>
+      <a href="#boxes">البوكسات</a>
+      <a href="#origins">الأصول</a>
+      <a href="#cta">واتساب</a>
+    </nav>
+    <div class="cart" aria-label="السلة"><b>3</b></div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" data-scroll>
+    <div class="hero-in">
+      <div class="ghost" aria-hidden="true">سكاكر</div>
+      <div class="glow"></div>
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">سناكس مستوردة · القاهرة</span>
+          <h1 class="hero-h">كل اللي بتحبه من بره،<br><b>على بابك</b></h1>
+          <p class="lede">حاجة من كل حتة: كوريا وأمريكا وإيطاليا. اختار منتجاتك، أو اعمل بوكسك بنفسك، ووصل لباب البيت.</p>
+          <div class="hero-btns">
+            <a class="btn btn-p" href="#shelf">اتسوق دلوقتي</a>
+            <a class="btn btn-g" href="#boxes">اعمل بوكسك</a>
+          </div>
+        </div>
+        <div class="stage">
+          <img src="friday-box.webp" alt="بوكس الجمعة من سكاكر">
+          <span class="tag">بوكس الجمعة · <span class="num">499</span> ج.م</span>
+        </div>
+      </div>
+      <div class="scroll-hint"><i></i><span>انزل تشوف</span></div>
+    </div>
+  </section>
+
+  <!-- DRUM -->
+  <section class="drum" data-scroll>
+    <div class="drum-in">
+      <div class="drum-head">
+        <span class="eyebrow">البراندات</span>
+        <h2 class="h2" style="margin-top:.4rem">اللي بنجيبه <em>بالاسم</em></h2>
+      </div>
+      <div class="drum-list">
+        <div class="w">بولداك <small>BULDAK</small></div>
+        <div class="w">تاكيس <small>TAKIS</small></div>
+        <div class="w">ساميانج <small>SAMYANG</small></div>
+        <div class="w">برينجلز <small>PRINGLES</small></div>
+        <div class="w">بالدو <small>PALDO</small></div>
+        <div class="w">لافازا <small>LAVAZZA</small></div>
+        <div class="w">مالتيسرز <small>MALTESERS</small></div>
+      </div>
+      <div class="drum-note">كل براند بنجيبه من مصدره، وبنشوف تاريخه قبل ما يدخل المخزن.</div>
+    </div>
+  </section>
+
+  <!-- DEPTH PRODUCTS -->
+  <section class="shelf" id="shelf">
+    <div class="wrap">
+      <div class="shelf-head">
+        <div>
+          <span class="eyebrow">دلوقتي في المحل</span>
+          <h2 class="h2" style="margin-top:.4rem">الترند <em>قبل</em> ما يبقى ترند</h2>
+        </div>
+        <a class="btn btn-g" href="#cta">شوف كل المنتجات</a>
+      </div>
+      <div class="depth">
+        <article class="pcard" data-d="0"><div class="ph"><img src="carbonara-cream.webp" alt="بولداك كاربونارا كريمي"></div>
+          <div class="nm">بولداك كاربونارا كريمي</div><div class="or">كوريا · <span class="num">140</span> جم</div>
+          <div class="pr"><b><span class="num">117</span> ج.م</b><s><span class="num">130</span></s></div>
+          <button class="add">ضيف للسلة</button></article>
+        <article class="pcard" data-d=".18"><div class="ph"><img src="carbonara-hot.webp" alt="بولداك هوت كاربونارا"></div>
+          <div class="nm">بولداك هوت كاربونارا</div><div class="or">كوريا · <span class="num">140</span> جم</div>
+          <div class="pr"><b><span class="num">122</span> ج.م</b><s><span class="num">135</span></s></div>
+          <button class="add">ضيف للسلة</button></article>
+        <article class="pcard" data-d=".36"><div class="ph"><img src="quattro.webp" alt="بولداك كواترو تشيز"></div>
+          <div class="nm">بولداك كواترو تشيز</div><div class="or">كوريا · <span class="num">140</span> جم</div>
+          <div class="pr"><b><span class="num">108</span> ج.م</b><s><span class="num">120</span></s></div>
+          <button class="add">ضيف للسلة</button></article>
+        <article class="pcard" data-d=".54"><div class="ph"><img src="buldak-3x.webp" alt="بولداك ٣ إكس حار"></div>
+          <div class="nm">بولداك ٣ إكس حار</div><div class="or">كوريا · <span class="num">140</span> جم</div>
+          <div class="pr"><b><span class="num">113</span> ج.م</b><s><span class="num">125</span></s></div>
+          <button class="add">ضيف للسلة</button></article>
+        <article class="pcard" data-d="0"><div class="ph"><img src="lavazza.webp" alt="لافازا"></div>
+          <div class="nm">لافازا قهوة</div><div class="or">إيطاليا</div>
+          <div class="pr"><b><span class="num">629</span> ج.م</b><s><span class="num">699</span></s></div>
+          <button class="add">ضيف للسلة</button></article>
+        <article class="pcard" data-d=".18"><div class="ph"><img src="illy-forte.webp" alt="إيلي فورتي"></div>
+          <div class="nm">إيلي فورتي</div><div class="or">إيطاليا</div>
+          <div class="pr"><b><span class="num">521</span> ج.م</b><s><span class="num">579</span></s></div>
+          <button class="add">ضيف للسلة</button></article>
+        <article class="pcard" data-d=".36"><div class="ph"><img src="maltesers.webp" alt="مالتيسرز"></div>
+          <div class="nm">مالتيسرز</div><div class="or">إنجلترا</div>
+          <div class="pr"><b><span class="num">224</span> ج.م</b><s><span class="num">249</span></s></div>
+          <button class="add">ضيف للسلة</button></article>
+        <article class="pcard" data-d=".54"><div class="ph"><img src="starbucks.webp" alt="ستاربكس"></div>
+          <div class="nm">ستاربكس كولد برو</div><div class="or">أمريكا</div>
+          <div class="pr"><b><span class="num">449</span> ج.م</b><s><span class="num">499</span></s></div>
+          <button class="add">ضيف للسلة</button></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- GIANT BAND -->
+  <section class="band" data-scroll>
+    <div class="band-in">
+      <div class="band-word">من كل حتة</div>
+      <div class="band-imgs">
+        <img src="world-korea.webp" alt="كوريا">
+        <img src="mood-spicy.webp" alt="حار">
+        <img src="world-usa.webp" alt="أمريكا">
+        <img src="mood-coffee.webp" alt="قهوة">
+      </div>
+      <div class="band-copy">
+        <h2 class="h2">حاجة من <em>كل بلد</em>، بحكايتها</h2>
+        <p>كوريا للحرارة، أمريكا للتاكيس، وإيطاليا للقهوة. كل حاجة بنجيبها بنعرفها قبل ما توصلك.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOXES -->
+  <section class="boxes" id="boxes">
+    <div class="wrap">
+      <span class="eyebrow rv">بوكس جاهز بدل ما تختار</span>
+      <h2 class="h2 rv" style="margin-top:.4rem">بوكسات <em>سكاكر</em></h2>
+      <p class="lede rv" style="margin-top:.6rem">محتوى بوكس الجمعة بيتغير كل أسبوع حسب الترند. الحار لعشاق الحرارة.</p>
+      <div class="boxrow">
+        <article class="bcard rv">
+          <span class="save">توفر <span class="num">155</span> ج.م</span>
+          <img src="friday-box.webp" alt="بوكس الجمعة">
+          <div>
+            <h3>بوكس الجمعة</h3>
+            <p>تشكيلة الأسبوع من الترندات الجديدة، <span class="num">6</span> منتجات.</p>
+            <div class="pr"><b><span class="num">499</span> ج.م</b><s><span class="num">654</span></s></div>
+            <a class="btn btn-y" href="#cta">ضيف للسلة</a>
+          </div>
+        </article>
+        <article class="bcard rv">
+          <span class="save">توفر <span class="num">148</span> ج.م</span>
+          <img src="spicy-box.webp" alt="بوكس الحار">
+          <div>
+            <h3>بوكس الحار</h3>
+            <p><span class="num">7</span> منتجات حارة لعشاق الحرارة، من كوريا وأمريكا.</p>
+            <div class="pr"><b><span class="num">549</span> ج.م</b><s><span class="num">697</span></s></div>
+            <a class="btn btn-y" href="#cta">ضيف للسلة</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ORIGINS -->
+  <section class="origins" id="origins">
+    <div class="wrap">
+      <span class="eyebrow rv">من كوريا لأمريكا لإيطاليا</span>
+      <h2 class="h2 rv" style="margin-top:.4rem">كل بلد <em>بمنتجاتها</em></h2>
+      <div class="ogrid">
+        <a class="otile rv" href="#cta"><img src="world-korea.webp" alt=""><div class="txt"><h3>حرارة كوريا</h3><span>بولداك وساميانج وبالدو</span></div></a>
+        <a class="otile rv" href="#cta"><img src="world-usa.webp" alt=""><div class="txt"><h3>حلو وحار</h3><span>تاكيس وبرينجلز وستاربكس</span></div></a>
+        <a class="otile rv" href="#cta"><img src="mood-coffee.webp" alt=""><div class="txt"><h3>قهوة بجد</h3><span>لافازا وإيلي</span></div></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta" id="cta">
+    <div class="wrap cta-in">
+      <span class="eyebrow">اطلب في دقيقة</span>
+      <h2 class="h2" style="margin-top:.5rem">ابعتلنا <em>على واتساب</em></h2>
+      <p class="lede" style="margin:.7rem auto 0">التجمع الخامس ومدينة نصر. توصيل القاهرة والجيزة، كاش أو كارت.</p>
+      <div class="cta-btns">
+        <a class="btn btn-p" href="https://wa.me/201019980049">واتساب التجمع</a>
+        <a class="btn btn-g" href="https://wa.me/201040677662">واتساب مدينة نصر</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="ft">
+      <div class="ft-l"><span class="plaque"><img src="logo.webp" alt="سكاكر"></span><span>سناكس مستوردة · القاهرة</span></div>
+      <div>المنتجات · البوكسات · واتساب</div>
+    </div>
+    <div class="disc">موقع تجريبي للمعاينة، الأسعار والمنتجات للعرض.</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var secs=[].slice.call(document.querySelectorAll('[data-scroll]'));
+  var cards=[].slice.call(document.querySelectorAll('.pcard'));
+  var words=[].slice.call(document.querySelectorAll('.drum-list .w'));
+  var list=document.querySelector('.drum-list');
+  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+  function clamp(v){return v<0?0:v>1?1:v}
+  function tick(){
+    var vh=innerHeight;
+    secs.forEach(function(s){
+      var r=s.getBoundingClientRect();
+      var total=r.height-vh;
+      var p=clamp(-r.top/Math.max(total,1));
+      s.style.setProperty('--p',p.toFixed(4));
+    });
+    // drum words
+    if(list){
+      var dr=document.querySelector('.drum').getBoundingClientRect();
+      var dp=clamp(-dr.top/Math.max(dr.height-vh,1));
+      var mid=vh*0.52;
+      words.forEach(function(w){
+        var b=w.getBoundingClientRect();
+        var c=b.top+b.height/2;
+        var d=Math.abs(c-mid)/ (vh*0.30);
+        var k=clamp(1-d);
+        w.classList.toggle('on',k>0.72);
+        w.classList.toggle('on2',k>0.4&&k<=0.72);
+        w.style.transform='scale('+(1+k*0.06).toFixed(3)+')';
+      });
+    }
+    // depth cards
+    cards.forEach(function(c){
+      var b=c.getBoundingClientRect();
+      var base=parseFloat(c.dataset.d||0);
+      var enter=clamp((vh*0.92-b.top)/(vh*0.55));
+      var d=(1-enter)+base*0.6;
+      c.style.setProperty('--d',d.toFixed(3));
+    });
+    raf=0;
+  }
+  var raf=0;
+  function onScroll(){ if(!raf) raf=requestAnimationFrame(tick); }
+  if(reduce){ tick(); }
+  else { addEventListener('scroll',onScroll,{passive:true}); addEventListener('resize',onScroll); tick(); }
+
+  // reveal
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  },{rootMargin:'0px 0px -8% 0px'});
+  [].slice.call(document.querySelectorAll('.rv')).forEach(function(el){io.observe(el);});
+})();
+</script>
+</body>
+</html>
