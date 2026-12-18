@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سكاكر · سناكس مستوردة | موك أب ORBIT</title>
+<meta name="description" content="موك أب لصفحة سكاكر الرئيسية بروح ثيم ORBIT: تايب عربي ضخم، منتجات مقطوعة، ودرام أسماء سناكس بيلف مع السكرول. الأسعار والصور من skaker.shop.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#080b18">
+<style>
+@font-face{font-family:Cairo;src:url(cairo-ar.woff2) format('woff2');font-weight:200 1000;font-style:normal;font-display:swap;
+unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F,U+2010-2011,U+204F,U+2E41;}
+@font-face{font-family:Cairo;src:url(cairo-lat.woff2) format('woff2');font-weight:200 1000;font-style:normal;font-display:swap;
+unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2190-2193,U+2212;}
+
+:root{
+  --navy:#080b18; --navy2:#0a0f22; --card:#111730;
+  --pink:#ff3c92; --lime:#b8ff3c; --cream:#f6f1e6;
+  --line:rgba(246,241,230,.12); --dim:rgba(246,241,230,.55);
+  --p:0;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--navy);color:var(--cream);
+  font-family:Cairo,system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-weight:400;overflow-x:clip;-webkit-font-smoothing:antialiased;
+}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+ul{margin:0;padding:0;list-style:none}
+h1,h2,h3{margin:0;font-weight:900;line-height:1.08;letter-spacing:-.01em}
+p{margin:0}
+.wrap{width:min(1280px,calc(100% - 2.6rem));margin-inline:auto}
+.eyebrow{display:inline-flex;align-items:center;gap:.55rem;font-size:.82rem;font-weight:700;color:var(--dim)}
+.eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--pink);box-shadow:0 0 14px var(--pink);flex:none}
+.btn{display:inline-flex;align-items:center;gap:.6rem;padding:.95rem 1.7rem;border-radius:999px;font-weight:800;font-size:.98rem;border:1px solid transparent;transition:transform .25s ease,background .25s ease,color .25s ease,border-color .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn-pink{background:var(--pink);color:#170310;box-shadow:0 14px 34px rgba(255,60,146,.32)}
+.btn-ghost{border-color:var(--line);color:var(--cream)}
+.btn-ghost:hover{border-color:var(--lime);color:var(--lime)}
+
+/* ---------- ticker ---------- */
+.ticker{position:relative;z-index:40;background:var(--pink);color:#1a0410;overflow:hidden}
+.ticker-track{display:flex;width:max-content;gap:2.6rem;padding:.5rem 0;font-size:.8rem;font-weight:800;animation:marq 30s linear infinite}
+.ticker-track span{display:inline-flex;align-items:center;gap:1rem;white-space:nowrap}
+.ticker-track span::after{content:"◆";font-size:.55rem;opacity:.45}
+@keyframes marq{from{transform:translateX(0)}to{transform:translateX(50%)}}
+
+/* ---------- header ---------- */
+.top{position:absolute;inset-inline:0;top:0;z-index:40}
+.hdr{position:relative;z-index:35;background:rgba(8,11,24,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.hdr-in{display:flex;align-items:center;justify-content:space-between;gap:1.4rem;padding:.7rem 0}
+.plaque{background:var(--cream);border-radius:12px;padding:.34rem .55rem;display:inline-flex;align-items:center;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.plaque img{height:24px;width:auto}
+.brandmark{display:inline-flex;align-items:center;gap:.6rem}
+.brandmark img{width:38px;height:auto;filter:drop-shadow(0 6px 14px rgba(59,143,242,.35))}
+.brandmark span{font-size:1.32rem;font-weight:900;letter-spacing:-.02em}
+.nav{display:flex;gap:1.7rem;font-size:.95rem;font-weight:700;color:var(--dim)}
+.nav a{transition:color .2s}
+.nav a:hover{color:var(--lime)}
+.hdr-cta{padding:.62rem 1.15rem;font-size:.86rem}
+
+/* ---------- hero ---------- */
+.hero{position:relative;height:200vh}
+.hero-in{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center}
+.hero-in::after{content:"";position:absolute;inset-inline:0;bottom:0;height:46%;z-index:2;pointer-events:none;
+  background:linear-gradient(0deg,var(--navy) 12%,rgba(8,11,24,.75) 46%,rgba(8,11,24,0) 100%)}
+.hero-in::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(60% 50% at 18% 82%,rgba(255,60,146,.22),transparent 70%),
+    radial-gradient(50% 45% at 84% 12%,rgba(184,255,60,.13),transparent 72%);}
+.hero-grid-lines{position:absolute;inset:0;pointer-events:none;opacity:.35;
+  background-image:linear-gradient(to left,rgba(246,241,230,.06) 1px,transparent 1px);
+  background-size:12.5% 100%}
+.hero-word{position:relative;z-index:1;font-size:clamp(3rem,19vw,16rem);font-weight:1000;line-height:.76;letter-spacing:-.03em;
+  transform:scale(calc(.84 + var(--p) * .24));transform-origin:center 60%;will-change:transform}
+.hero-word .o{color:transparent;-webkit-text-stroke:3px rgba(246,241,230,.72);display:block}
+.hero-word .f{position:absolute;inset:0;color:var(--pink);display:block;
+  clip-path:inset(calc(100% - var(--p) * 100%) 0 0 0)}
+.hero-p{position:absolute;z-index:2;filter:drop-shadow(0 34px 46px rgba(0,0,0,.65));will-change:transform}
+.hero-p img{width:100%}
+.hero-p.p-a{width:clamp(120px,20vw,270px);inset-inline-start:5%;top:13%;
+  transform:translate3d(0,calc(var(--p) * -70px),0) rotate(calc(-11deg + var(--p) * 6deg)) scale(calc(1 + var(--p) * .06))}
+.hero-p.p-b{width:clamp(130px,21vw,290px);inset-inline-end:5%;bottom:23%;
+  transform:translate3d(0,calc(var(--p) * 70px),0) rotate(calc(9deg - var(--p) * 5deg)) scale(calc(1.02 + var(--p) * .05))}
+.hero-p.p-c{width:clamp(90px,12vw,160px);inset-inline-end:30%;top:15%;z-index:0;opacity:.9;
+  transform:translate3d(0,calc(var(--p) * -110px),0) rotate(calc(14deg - var(--p) * 7deg))}
+.hero-copy{position:absolute;inset-inline:0;bottom:clamp(1.4rem,5vh,3.4rem);z-index:4;display:flex;justify-content:space-between;align-items:flex-end;gap:2rem}
+.hero-copy h1{font-size:clamp(1.2rem,2.1vw,1.75rem);font-weight:900;max-width:22ch;line-height:1.34}
+.hero-copy h1 em{font-style:normal;color:var(--lime)}
+.hero-actions{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.9rem}
+.hero-side{display:flex;flex-direction:column;align-items:flex-end;gap:.7rem;font-size:.8rem;color:var(--dim);text-align:end}
+.hero-side .scroll-hint{display:inline-flex;align-items:center;gap:.6rem}
+.hero-side .scroll-hint i{display:block;width:1px;height:44px;background:linear-gradient(to bottom,var(--pink),transparent)}
+
+/* ---------- drum ---------- */
+.drum{position:relative;height:340vh;background:linear-gradient(180deg,var(--navy),var(--navy2))}
+.drum-in{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;gap:clamp(1rem,3vh,2.2rem);overflow:hidden;padding-block:5rem}
+.drum-hd{position:relative;flex:none}
+.drum-hd h2{font-size:clamp(1.6rem,3.4vw,2.8rem)}
+.drum-hd p{margin-top:.5rem;color:var(--dim);font-size:.95rem;max-width:40ch}
+.drum-list{display:flex;flex-direction:column;gap:0;font-size:clamp(1.7rem,6vw,4.4rem);font-weight:1000;line-height:1.1;
+  transform:translateY(calc((.5 - var(--p)) * 62%));will-change:transform}
+.drum-word{position:relative;color:rgba(246,241,230,.13);white-space:nowrap}
+.drum-word b{position:absolute;inset:0;color:transparent;font-weight:1000;
+  background:linear-gradient(90deg,var(--lime),var(--pink));
+  -webkit-background-clip:text;background-clip:text;
+  clip-path:inset(0 0 0 calc(100% - var(--k) * 100%))}
+.drum-rail{position:absolute;inset-inline-end:0;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:.9rem}
+.drum-rail .bar{width:2px;height:180px;background:rgba(246,241,230,.12);position:relative;overflow:hidden;border-radius:2px}
+.drum-rail .bar i{position:absolute;inset-inline:0;top:0;height:calc(var(--p) * 100%);background:var(--lime)}
+.drum-rail span{font-size:.7rem;color:var(--dim);writing-mode:vertical-rl}
+
+/* ---------- shelf ---------- */
+.shelf{position:relative;padding:clamp(4rem,9vw,7.5rem) 0 clamp(3rem,7vw,5rem);background:var(--navy2)}
+.shelf-hd{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;margin-bottom:clamp(1.8rem,4vw,3rem)}
+.shelf-hd h2{font-size:clamp(1.9rem,4.6vw,3.6rem)}
+.shelf-hd p{margin-top:.6rem;color:var(--dim);font-size:.92rem}
+.shelf-hd .more{font-size:.9rem;font-weight:800;color:var(--lime);border-bottom:1px solid rgba(184,255,60,.4);padding-bottom:.2rem;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;perspective:1500px}
+.card{position:relative;display:flex;flex-direction:column;gap:.55rem;padding:1.05rem 1.05rem 1.15rem;border-radius:20px;
+  background:linear-gradient(165deg,#151b38,#0d1229);border:1px solid var(--line);overflow:hidden;
+  transform:translate3d(0,0,-300px) rotateY(-10deg) scale(.92);opacity:0;
+  transition:transform .95s cubic-bezier(.2,.7,.2,1),opacity .7s ease,border-color .3s ease,box-shadow .35s ease;
+  transition-delay:calc(var(--i) * 70ms);transform-style:preserve-3d}
+.card.in{transform:none;opacity:1}
+.card:hover{border-color:rgba(255,60,146,.55);box-shadow:0 24px 50px rgba(0,0,0,.45)}
+.card-media{position:relative;display:grid;place-items:center;height:clamp(140px,17vw,190px)}
+.card-media::before{content:"";position:absolute;width:72%;height:64%;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,60,146,.4),rgba(255,60,146,0) 70%);filter:blur(16px)}
+.card-media img{position:relative;max-height:100%;width:auto;filter:drop-shadow(0 18px 20px rgba(0,0,0,.6))}
+.card-ar{font-size:.74rem;font-weight:800;color:var(--lime);letter-spacing:0}
+.card-name{font-size:.9rem;font-weight:600;line-height:1.45;color:rgba(246,241,230,.86);min-height:2.9em}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-top:auto;padding-top:.35rem}
+.price{font-size:1.45rem;font-weight:900;color:#fff;display:inline-flex;align-items:baseline;gap:.3rem}
+.price i{font-size:.72rem;font-weight:700;font-style:normal;color:var(--dim)}
+.card-go{font-size:.74rem;color:var(--dim);opacity:0;transform:translateX(-6px);transition:.3s}
+.card:hover .card-go{opacity:1;transform:none}
+
+/* ---------- boxes ---------- */
+.boxes{padding:clamp(3rem,7vw,5rem) 0 clamp(4rem,9vw,7rem);background:var(--navy2)}
+.boxes-hd{margin-bottom:clamp(1.6rem,4vw,2.6rem)}
+.boxes-hd h2{font-size:clamp(1.9rem,4.6vw,3.6rem)}
+.boxes-hd p{margin-top:.6rem;color:var(--dim);font-size:.92rem}
+.box-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+.box-card{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:clamp(380px,44vw,500px);
+  border-radius:26px;overflow:hidden;border:1px solid var(--line);isolation:isolate;
+  transform:translateY(28px);opacity:0;transition:transform .9s cubic-bezier(.2,.7,.2,1),opacity .8s ease}
+.box-card.in{transform:none;opacity:1}
+.box-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transform:scale(1.03);transition:transform 1s ease}
+.box-card:hover img{transform:scale(1.09)}
+.box-card::after{content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(0deg,rgba(8,11,24,.96) 8%,rgba(8,11,24,.55) 46%,rgba(8,11,24,.05) 78%)}
+.box-body{display:flex;flex-direction:column;align-items:flex-start;gap:.5rem;padding:clamp(1.2rem,2.6vw,2rem);text-align:start}
+.box-h{font-size:clamp(1.5rem,3vw,2.3rem);font-weight:900}
+.box-line{font-size:.9rem;color:rgba(246,241,230,.72);max-width:34ch}
+.box-worth{align-self:flex-start;font-size:.78rem;font-weight:800;color:#1a0410;background:var(--lime);padding:.28rem .7rem;border-radius:999px}
+.box-foot{display:flex;align-items:center;justify-content:space-between;gap:1rem;width:100%;margin-top:.6rem}
+.box-price{font-size:clamp(1.7rem,3.4vw,2.5rem);font-weight:1000;display:block;white-space:nowrap;line-height:1}
+.box-cta{font-size:.85rem;font-weight:800;color:var(--cream);border:1px solid rgba(246,241,230,.35);border-radius:999px;padding:.55rem 1.1rem}
+.box-price i{font-size:.85rem;font-weight:700;font-style:normal;color:var(--dim);margin-inline-start:.3rem}
+
+/* ---------- story ---------- */
+.story{position:relative;background:var(--navy)}
+.story-hd{padding:clamp(4rem,9vw,7rem) 0 clamp(1rem,3vw,2rem)}
+.story-hd h2{font-size:clamp(1.9rem,4.6vw,3.6rem)}
+.story-hd p{margin-top:.6rem;color:var(--dim);font-size:.92rem}
+.chapter{position:relative;height:160vh}
+.chapter-in{position:sticky;top:0;height:100vh;height:100svh;display:grid;place-items:center;perspective:1700px;padding-block:clamp(3rem,8vh,6rem)}
+.panel{width:min(1120px,100%);min-height:min(76vh,600px);border-radius:28px;overflow:hidden;
+  border:1px solid var(--line);background:linear-gradient(150deg,#151b38,#0b1024);
+  display:grid;grid-template-columns:1.05fr .95fr;transform-origin:right center;
+  transform:rotateY(calc((1 - var(--q)) * -58deg)) translate3d(calc((1 - var(--q)) * 10%),0,0);
+  opacity:calc(.28 + var(--q) * .72);box-shadow:0 40px 90px rgba(0,0,0,.55);will-change:transform,opacity}
+.panel-copy{padding:clamp(1.6rem,4vw,3.2rem);display:flex;flex-direction:column;gap:1rem;justify-content:center}
+.panel-copy h3{font-size:clamp(1.8rem,4vw,3rem)}
+.panel-copy p{color:var(--dim);font-size:.98rem;line-height:1.7;max-width:34ch}
+.panel-list{display:flex;flex-direction:column;gap:.1rem;margin-top:.6rem}
+.panel-list li{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.62rem 0;border-top:1px solid var(--line);font-size:.9rem}
+.panel-list li b{font-weight:700}
+.panel-list li em{font-style:normal;font-weight:900;color:var(--cream)}
+.panel-art{position:relative;display:grid;place-items:center;padding:1.5rem;
+  background:radial-gradient(70% 60% at 50% 55%,rgba(255,60,146,.18),transparent 72%)}
+.panel-art img{position:absolute;filter:drop-shadow(0 26px 34px rgba(0,0,0,.6));will-change:transform}
+.panel-art .art-1{width:44%;transform:translate(-20%,-6%) rotate(-7deg);z-index:3}
+.panel-art .art-2{width:34%;transform:translate(26%,-22%) rotate(9deg);z-index:2}
+.panel-art .art-3{width:30%;transform:translate(6%,30%) rotate(5deg);z-index:1}
+
+/* ---------- closing marquee ---------- */
+.closing{padding:clamp(2.5rem,6vw,4rem) 0;background:var(--navy);border-top:1px solid var(--line);overflow:hidden}
+.closing-track{display:flex;width:max-content;gap:3rem;align-items:center;font-size:clamp(2.4rem,9vw,7rem);font-weight:1000;line-height:1;
+  color:transparent;-webkit-text-stroke:1.5px rgba(246,241,230,.22);animation:marq2 34s linear infinite}
+.closing-track b{color:var(--pink);-webkit-text-stroke:0}
+@keyframes marq2{from{transform:translateX(0)}to{transform:translateX(50%)}}
+
+/* ---------- footer ---------- */
+.ft{padding:clamp(3rem,7vw,5rem) 0 2.4rem;background:var(--navy2);border-top:1px solid var(--line)}
+.ft-top{display:flex;justify-content:space-between;gap:2.5rem;flex-wrap:wrap;align-items:flex-start}
+.ft-brand{display:flex;flex-direction:column;gap:.9rem;max-width:34ch}
+.ft-brand .plaque img{height:58px}
+.ft-brand p{color:var(--dim);font-size:.88rem;line-height:1.7}
+.ft-cols{display:flex;gap:clamp(1.6rem,5vw,4rem);flex-wrap:wrap}
+.ft-col{display:flex;flex-direction:column;gap:.55rem;font-size:.88rem}
+.ft-col h4{margin:0 0 .3rem;font-size:.76rem;font-weight:800;color:rgba(246,241,230,.42)}
+.ft-col a{color:rgba(246,241,230,.82)}
+.ft-col a:hover{color:var(--lime)}
+.ft-note{margin-top:clamp(2rem,5vw,3rem);padding-top:1.2rem;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.76rem;color:rgba(246,241,230,.42)}
+.ft-note b{color:rgba(246,241,230,.62);font-weight:700}
+
+/* ---------- responsive ---------- */
+@media (max-width:1100px){
+  .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .panel{grid-template-columns:1fr}
+  .panel-art{min-height:38vh}
+}
+@media (max-width:820px){
+  .nav{display:none}
+  .hero{height:200vh}
+  .hero-word{font-size:clamp(3.4rem,26vw,9rem)}
+  .hero-copy{flex-direction:column;align-items:flex-start;gap:1.1rem}
+  .hero-side{display:none}
+  .hero-p.p-a{width:44vw;top:15%}
+  .hero-p.p-b{width:46vw;top:22%}
+  .hero-p.p-c{display:none}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .box-grid{grid-template-columns:1fr}
+  .shelf-hd,.boxes-hd{flex-direction:column;align-items:flex-start;gap:.8rem}
+  .drum-rail{display:none}
+  .drum{height:300vh}
+  .panel-list li{font-size:.84rem}
+  .chapter{height:150vh}
+  .ft-top{flex-direction:column}
+}
+@media (max-width:520px){
+  .wrap{width:calc(100% - 1.6rem)}
+  .card-name{font-size:.84rem}
+  .price{font-size:1.25rem}
+  .panel-art{min-height:32vh}
+}
+@media (prefers-reduced-motion:reduce){
+  .ticker-track,.closing-track{animation:none}
+  .card,.box-card{transition:none;transform:none;opacity:1}
+  .hero-word,.hero-p,.drum-list,.panel{transform:none;opacity:1}
+}
+</style>
+</head>
+<body>
+
+<div class="top">
+<div class="ticker"><div class="ticker-track"><span>توصيل ٥٩ دقيقة في التجمع ومدينة نصر</span><span>باقي القاهرة والجيزة خلال اليوم</span><span>شحن مجاني فوق ٩٩٩ ج.م</span><span>دفع عند الاستلام أو كارت بخصم ١٠٪</span><span>توصيل ٥٩ دقيقة في التجمع ومدينة نصر</span><span>باقي القاهرة والجيزة خلال اليوم</span><span>شحن مجاني فوق ٩٩٩ ج.م</span><span>دفع عند الاستلام أو كارت بخصم ١٠٪</span></div></div>
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <a class="brandmark" href="https://www.skaker.shop/" target="_blank" rel="noopener" aria-label="سكاكر">
+      <img src="mark.webp" alt="" width="356" height="317">
+      <span>سكاكر</span>
+    </a>
+    <nav class="nav">
+      <a href="#shelf">سناكس</a>
+      <a href="#boxes">بوكسات</a>
+      <a href="#story">من كل حتة</a>
+      <a href="https://www.skaker.shop/" target="_blank" rel="noopener">المتجر</a>
+    </nav>
+    <a class="btn btn-pink hdr-cta" href="https://www.skaker.shop/" target="_blank" rel="noopener">اطلب دلوقتي</a>
+  </div>
+</header>
+</div>
+
+<main>
+
+  <section class="hero" data-range>
+    <div class="hero-in">
+      <div class="hero-grid-lines" aria-hidden="true"></div>
+      <div class="hero-word" aria-hidden="true"><span class="o">سناكس</span><span class="f">سناكس</span></div>
+      <div class="hero-p p-c"><img src="buldak-3x.webp" alt="Samyang Buldak 3x Spicy Hot Chicken Ramen" width="700" height="558"></div>
+      <div class="hero-p p-a"><img src="takis-fuego.webp" alt="Takis Mini Fuego Tortilla Chips 35g" width="627" height="344"></div>
+      <div class="hero-p p-b"><img src="carbonara-cream.webp" alt="Cream Carbonara Buldak Stir-fried Noodles" width="753" height="592"></div>
+      <div class="wrap hero-copy">
+        <div>
+          <span class="eyebrow" style="margin-bottom:.7rem">سناكس مستوردة · القاهرة والجيزة</span>
+          <h1>كل اللي بتحبه من بره، <em>على بابك</em>.</h1>
+          <div class="hero-actions">
+            <a class="btn btn-pink" href="https://www.skaker.shop/" target="_blank" rel="noopener">اطلب من المتجر</a>
+            <a class="btn btn-ghost" href="#boxes">شوف البوكسات</a>
+          </div>
+        </div>
+        <div class="hero-side">
+          <span>توصيل ٥٩ دقيقة · التجمع ومدينة نصر</span>
+          <span class="scroll-hint"><i></i>انزل</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="drum" data-range>
+    <div class="drum-in">
+      <div class="wrap drum-hd">
+        <span class="eyebrow">الرف كله</span>
+        <h2>نكهة ورا نكهة</h2>
+        <p>كل اسم بيلوّن مع السكرول — دي البراندات اللي بتلاقيها على الرف عندنا.</p>
+      </div>
+      <div class="wrap">
+        <ul class="drum-list"><li class="drum-word"><span>بولداك</span><b aria-hidden="true">بولداك</b></li><li class="drum-word"><span>تاكيس</span><b aria-hidden="true">تاكيس</b></li><li class="drum-word"><span>برينجلز</span><b aria-hidden="true">برينجلز</b></li><li class="drum-word"><span>ساميانج</span><b aria-hidden="true">ساميانج</b></li><li class="drum-word"><span>بالدو</span><b aria-hidden="true">بالدو</b></li><li class="drum-word"><span>لافازا</span><b aria-hidden="true">لافازا</b></li><li class="drum-word"><span>مالتيزرز</span><b aria-hidden="true">مالتيزرز</b></li></ul>
+      </div>
+      <div class="drum-rail" aria-hidden="true">
+        <span>٠٧</span><div class="bar"><i></i></div><span>٠١</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="shelf" id="shelf">
+    <div class="wrap">
+      <div class="shelf-hd">
+        <div>
+          <span class="eyebrow">على الرف</span>
+          <h2>دلوقتي في المتجر</h2>
+          <p>الأسعار من skaker.shop زي ما هي يوم ١٨ ديسمبر ٢٠٢٦.</p>
+        </div>
+        <a class="more" href="https://www.skaker.shop/" target="_blank" rel="noopener">كل المنتجات</a>
+      </div>
+      <div class="grid">
+      <a class="card reveal" href="https://www.skaker.shop/products/Samyang-Cream-Carbonara-Ramen-140-gm-954740" target="_blank" rel="noopener" style="--i:0">
+        <span class="card-media"><img src="carbonara-cream.webp" alt="Cream Carbonara Buldak Stir-fried Noodles" width="753" height="592" loading="lazy" decoding="async"></span>
+        <span class="card-ar">كاربونارا كريمي</span>
+        <span class="card-name">Cream Carbonara Buldak Stir-fried Noodles</span>
+        <span class="card-foot"><span class="price">117<i>ج.م</i></span><span class="card-go">شوف المنتج</span></span>
+      </a>
+      <a class="card reveal" href="https://www.skaker.shop/products/Four-Cheese-Spicy-Noodles-706723" target="_blank" rel="noopener" style="--i:1">
+        <span class="card-media"><img src="quattro.webp" alt="Samyang Buldak Quattro Cheese Ramen 145g" width="700" height="547" loading="lazy" decoding="async"></span>
+        <span class="card-ar">كواترو تشيز</span>
+        <span class="card-name">Samyang Buldak Quattro Cheese Ramen 145g</span>
+        <span class="card-foot"><span class="price">108<i>ج.م</i></span><span class="card-go">شوف المنتج</span></span>
+      </a>
+      <a class="card reveal" href="https://www.skaker.shop/products/Samyang-Buldak-3x-Spicy-Hot-Chicken-Flavor-Ramen-140-gm-503889" target="_blank" rel="noopener" style="--i:2">
+        <span class="card-media"><img src="buldak-3x.webp" alt="Samyang Buldak 3x Spicy Hot Chicken Ramen" width="700" height="558" loading="lazy" decoding="async"></span>
+        <span class="card-ar">٣ إكس حار</span>
+        <span class="card-name">Samyang Buldak 3x Spicy Hot Chicken Ramen</span>
+        <span class="card-foot"><span class="price">113<i>ج.م</i></span><span class="card-go">شوف المنتج</span></span>
+      </a>
+      <a class="card reveal" href="https://www.skaker.shop/products/Samyang-2X-Spicy-Hot-Chicken-Ramen-655610" target="_blank" rel="noopener" style="--i:3">
+        <span class="card-media"><img src="buldak-2x.webp" alt="Samyang 2X Spicy Hot Chicken Ramen" width="700" height="547" loading="lazy" decoding="async"></span>
+        <span class="card-ar">٢ إكس</span>
+        <span class="card-name">Samyang 2X Spicy Hot Chicken Ramen</span>
+        <span class="card-foot"><span class="price">120<i>ج.م</i></span><span class="card-go">شوف المنتج</span></span>
+      </a>
+      <a class="card reveal" href="https://www.skaker.shop/products/Samyang-Hot-Carbonara-and-Chicken-Korean-Ramen-130-gm-78806" target="_blank" rel="noopener" style="--i:4">
+        <span class="card-media"><img src="carbonara-hot.webp" alt="Samyang Hot Carbonara & Chicken Korean Ramen 130g" width="631" height="497" loading="lazy" decoding="async"></span>
+        <span class="card-ar">كاربونارا حارة</span>
+        <span class="card-name">Samyang Hot Carbonara & Chicken Korean Ramen 130g</span>
+        <span class="card-foot"><span class="price">122<i>ج.م</i></span><span class="card-go">شوف المنتج</span></span>
+      </a>
+      <a class="card reveal" href="https://www.skaker.shop/products/Takis-Mini-Fuego-Tortilla-Chips-35g-679466" target="_blank" rel="noopener" style="--i:5">
+        <span class="card-media"><img src="takis-fuego.webp" alt="Takis Mini Fuego Tortilla Chips 35g" width="627" height="344" loading="lazy" decoding="async"></span>
+        <span class="card-ar">تاكيس فيوجو</span>
+        <span class="card-name">Takis Mini Fuego Tortilla Chips 35g</span>
+        <span class="card-foot"><span class="price">69<i>ج.م</i></span><span class="card-go">شوف المنتج</span></span>
+      </a>
+      <a class="card reveal" href="https://www.skaker.shop/products/Pringles-Hot-and-Spicy-Potato-Chips-40g-270476" target="_blank" rel="noopener" style="--i:6">
+        <span class="card-media"><img src="pringles.webp" alt="Pringles Hot & Spicy Potato Chips 40g" width="589" height="700" loading="lazy" decoding="async"></span>
+        <span class="card-ar">برينجلز حار</span>
+        <span class="card-name">Pringles Hot & Spicy Potato Chips 40g</span>
+        <span class="card-foot"><span class="price">54<i>ج.م</i></span><span class="card-go">شوف المنتج</span></span>
+      </a>
+      <a class="card reveal" href="https://www.skaker.shop/products/Paldo-Rabokki-Hot-and-Spicy-Stir-Fried-Noodle-135-Gr-634153" target="_blank" rel="noopener" style="--i:7">
+        <span class="card-media"><img src="paldo.webp" alt="Paldo Rabokki Hot & Spicy Stir Fried Noodle 135g" width="522" height="700" loading="lazy" decoding="async"></span>
+        <span class="card-ar">رابوكي</span>
+        <span class="card-name">Paldo Rabokki Hot & Spicy Stir Fried Noodle 135g</span>
+        <span class="card-foot"><span class="price">98<i>ج.م</i></span><span class="card-go">شوف المنتج</span></span>
+      </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="boxes" id="boxes">
+    <div class="wrap">
+      <div class="boxes-hd">
+        <span class="eyebrow">بوكسات</span>
+        <h2>بوكس جاهز بدل ما تختار</h2>
+        <p>بوكس أسبوعي بيتغير، وبوكس حار ثابت لمحبي الحرارة.</p>
+      </div>
+      <div class="box-grid">
+      <a class="box-card reveal" href="https://www.skaker.shop/products/friday-box" target="_blank" rel="noopener">
+        <img src="friday-box.webp" alt="Friday Box" width="560" height="560" loading="lazy" decoding="async">
+        <span class="box-body">
+          <span class="eyebrow">بوكس أسبوعي</span>
+          <span class="box-h">فرايدي بوكس</span>
+          <span class="box-line">محتوياتها بتتغير كل جمعة، والسعر بيمشي مع اللي جواها.</span>
+          
+          <span class="box-foot"><span class="box-price">499<i>ج.م</i></span><span class="box-cta">اطلب البوكس</span></span>
+        </span>
+      </a>
+      <a class="box-card reveal" href="https://www.skaker.shop/products/spicy-box" target="_blank" rel="noopener">
+        <img src="spicy-box.webp" alt="Spicy Box" width="560" height="560" loading="lazy" decoding="async">
+        <span class="box-body">
+          <span class="eyebrow">بوكس حار</span>
+          <span class="box-h">سبايسي بوكس</span>
+          <span class="box-line">٧ منتجات حارة مع بعض.</span>
+          <span class="box-worth">قيمتها ٦٩٧ ج.م · توفير ١٤٨ ج.م</span>
+          <span class="box-foot"><span class="box-price">549<i>ج.م</i></span><span class="box-cta">اطلب البوكس</span></span>
+        </span>
+      </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="story" id="story">
+    <div class="wrap story-hd">
+      <span class="eyebrow">حاجة من كل حتة</span>
+      <h2>من كوريا لأمريكا لإيطاليا</h2>
+      <p>تلات صفحات بتتقلب مع السكرول — كل صفحة بمنتجاتها وسعرها.</p>
+    </div>
+    <section class="chapter" data-range>
+      <div class="chapter-in">
+        <article class="panel">
+          <div class="panel-copy">
+            <span class="eyebrow">01 / كوريا</span>
+            <h3>حرارة كوريا</h3>
+            <p>رامن بولداك وساميانج وبالدو — نفس اللي بتشوفه في الفيديوهات، بس على بابك.</p>
+            <ul class="panel-list"><li><b>٣ إكس حار</b><em>113 ج.م</em></li><li><b>كاربونارا كريمي</b><em>117 ج.م</em></li><li><b>رابوكي</b><em>98 ج.م</em></li></ul>
+          </div>
+          <div class="panel-art"><img class="art-1" src="buldak-3x.webp" alt="Samyang Buldak 3x Spicy Hot Chicken Ramen" width="700" height="558" loading="lazy" decoding="async"><img class="art-2" src="carbonara-cream.webp" alt="Cream Carbonara Buldak Stir-fried Noodles" width="753" height="592" loading="lazy" decoding="async"><img class="art-3" src="paldo.webp" alt="Paldo Rabokki Hot & Spicy Stir Fried Noodle 135g" width="522" height="700" loading="lazy" decoding="async"></div>
+        </article>
+      </div>
+    </section>
+    <section class="chapter" data-range>
+      <div class="chapter-in">
+        <article class="panel">
+          <div class="panel-copy">
+            <span class="eyebrow">02 / أمريكا</span>
+            <h3>حلو وحار</h3>
+            <p>تاكيس وبرينجلز ومالتيزرز — من رف أمريكا للسطل بتاعك.</p>
+            <ul class="panel-list"><li><b>تاكيس ناتشو</b><em>220 ج.م</em></li><li><b>تاكيس بلو هيت</b><em>69 ج.م</em></li><li><b>برينجلز حار</b><em>54 ج.م</em></li></ul>
+          </div>
+          <div class="panel-art"><img class="art-1" src="takis-nacho.webp" alt="Takis Intense Nacho 90g" width="472" height="700" loading="lazy" decoding="async"><img class="art-2" src="takis-blue.webp" alt="Takis Blue Heat Tortilla Chips 35g" width="700" height="378" loading="lazy" decoding="async"><img class="art-3" src="pringles.webp" alt="Pringles Hot & Spicy Potato Chips 40g" width="589" height="700" loading="lazy" decoding="async"></div>
+        </article>
+      </div>
+    </section>
+    <section class="chapter" data-range>
+      <div class="chapter-in">
+        <article class="panel">
+          <div class="panel-copy">
+            <span class="eyebrow">03 / إيطاليا</span>
+            <h3>قهوة بجد</h3>
+            <p>لافازا وإيلي، حبّة وحبّة. وكبسولات نيسبرسو لو عندك ماكينة.</p>
+            <ul class="panel-list"><li><b>لافازا أورو</b><em>629 ج.م</em></li><li><b>إيلي توستاتو</b><em>521 ج.م</em></li><li><b>إيلي كلاسيكو</b><em>377 ج.م</em></li></ul>
+          </div>
+          <div class="panel-art"><img class="art-1" src="lavazza.webp" alt="Lavazza Qualita ORO Ground Coffee 250g" width="348" height="700" loading="lazy" decoding="async"><img class="art-2" src="illy-forte.webp" alt="illy Tostato Forte Ground Coffee Can 250g" width="700" height="658" loading="lazy" decoding="async"><img class="art-3" src="illy-classico.webp" alt="Illy Classico Lungo Nespresso 10 Capsules" width="544" height="700" loading="lazy" decoding="async"></div>
+        </article>
+      </div>
+    </section>
+  </section>
+
+</main>
+
+<section class="closing" aria-hidden="true">
+  <div class="closing-track">
+    <span>سكاكر</span><b>·</b><span>SKAKER</span><b>·</b><span>سناكس مستوردة</span><b>·</b>
+    <span>سكاكر</span><b>·</b><span>SKAKER</span><b>·</b><span>سناكس مستوردة</span><b>·</b>
+  </div>
+</section>
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft-top">
+      <div class="ft-brand">
+        <span class="plaque"><img src="logo.webp" alt="سكاكر Skaker" width="278" height="264"></span>
+        <p>سكاكر — سناكس وحلويات مستوردة في القاهرة والجيزة. توصيل ٥٩ دقيقة في التجمع ومدينة نصر، وباقي القاهرة والجيزة خلال اليوم.</p>
+      </div>
+      <div class="ft-cols">
+        <div class="ft-col">
+          <h4>المتجر</h4>
+          <a href="https://www.skaker.shop/" target="_blank" rel="noopener">skaker.shop</a>
+          <a href="#shelf">سناكس</a>
+          <a href="#boxes">بوكسات</a>
+        </div>
+        <div class="ft-col">
+          <h4>واتساب</h4>
+          <a href="tel:+201040677662">مدينة نصر · ٠١٠٤٠٦٧٧٦٦٢</a>
+          <a href="tel:+201019980049">التجمع الخامس · ٠١٠١٩٩٨٠٠٤٩</a>
+        </div>
+        <div class="ft-col">
+          <h4>الدفع</h4>
+          <span>كاش عند الاستلام</span>
+          <span>كارت بخصم ١٠٪</span>
+          <span>شحن مجاني فوق ٩٩٩ ج.م</span>
+        </div>
+      </div>
+    </div>
+    <div class="ft-note">
+      <span><b>موك أب تصميم</b> — مش المتجر الحقيقي. الصور والأسعار من skaker.shop بتاريخ ١٨ ديسمبر ٢٠٢٦.</span>
+      <span>ORBIT spirit · سكاكر ٢٠٢٦</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var secs=[].slice.call(document.querySelectorAll('[data-range]'));
+  var words=[].slice.call(document.querySelectorAll('.drum-word'));
+  function clamp(v){return v<0?0:(v>1?1:v);}
+  function update(){
+    var vh=window.innerHeight||root.clientHeight;
+    if(reduce){
+      for(var i=0;i<secs.length;i++){ secs[i].style.setProperty('--p','1'); secs[i].style.setProperty('--q','1'); }
+      for(var j=0;j<words.length;j++) words[j].style.setProperty('--k','1');
+      return;
+    }
+    for(var i=0;i<secs.length;i++){
+      var s=secs[i], r=s.getBoundingClientRect();
+      var span=Math.max(r.height-vh,1);
+      var p=clamp(-r.top/span);
+      s.style.setProperty('--p',p.toFixed(4));
+      s.style.setProperty('--q',clamp(p*1.9).toFixed(4));
+    }
+    for(var j=0;j<words.length;j++){
+      var w=words[j], wr=w.getBoundingClientRect();
+      words[j].style.setProperty('--k',clamp((vh*0.60-wr.top)/(vh*0.34)).toFixed(4));
+    }
+  }
+  var raf=null;
+  function onScroll(){
+    if(raf!==null) return;
+    raf=requestAnimationFrame(function(){raf=null;update();});
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  window.addEventListener('resize',onScroll,{passive:true});
+  window.addEventListener('load',onScroll);
+  update();
+
+  var targets=[].slice.call(document.querySelectorAll('.reveal,.box-card'));
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}
+      });
+    },{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+    targets.forEach(function(el){io.observe(el);});
+  }else{
+    targets.forEach(function(el){el.classList.add('in');});
+  }
+})();
+</script>
+</body>
+</html>
