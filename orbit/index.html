@@ -75,9 +75,9 @@ p{margin:0}
   background-size:12.5% 100%}
 .hero-word{position:relative;z-index:1;font-size:clamp(3rem,19vw,16rem);font-weight:1000;line-height:.76;letter-spacing:-.03em;
   transform:scale(calc(.84 + var(--p) * .24));transform-origin:center 60%;will-change:transform}
-.hero-word .o{color:transparent;-webkit-text-stroke:3px rgba(246,241,230,.72);display:block}
+.hero-word .o{color:rgba(246,241,230,.05);-webkit-text-stroke:4px rgba(246,241,230,.88);display:block}
 .hero-word .f{position:absolute;inset:0;color:var(--pink);display:block;
-  clip-path:inset(calc(100% - var(--p) * 100%) 0 0 0)}
+  clip-path:inset(calc(100% - (0.14 + var(--p) * 0.86) * 100%) 0 0 0)}
 .hero-p{position:absolute;z-index:2;filter:drop-shadow(0 34px 46px rgba(0,0,0,.65));will-change:transform}
 .hero-p img{width:100%}
 .hero-p.p-a{width:clamp(120px,20vw,270px);inset-inline-start:5%;top:13%;
@@ -129,11 +129,11 @@ p{margin:0}
 .card-media{position:relative;display:grid;place-items:center;height:clamp(140px,17vw,190px)}
 .card-media::before{content:"";position:absolute;width:72%;height:64%;border-radius:50%;
   background:radial-gradient(circle,rgba(255,60,146,.4),rgba(255,60,146,0) 70%);filter:blur(16px)}
-.card-media img{position:relative;max-height:100%;width:auto;filter:drop-shadow(0 18px 20px rgba(0,0,0,.6))}
+.card-media img{position:relative;height:100%;width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 18px 20px rgba(0,0,0,.6))}
 .card-ar{font-size:.74rem;font-weight:800;color:var(--lime);letter-spacing:0}
 .card-name{font-size:.9rem;font-weight:600;line-height:1.45;color:rgba(246,241,230,.86);min-height:2.9em}
 .card-foot{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-top:auto;padding-top:.35rem}
-.price{font-size:1.45rem;font-weight:900;color:#fff;display:inline-flex;align-items:baseline;gap:.3rem}
+.price{font-size:1.45rem;font-weight:900;color:#fff;white-space:nowrap;display:inline-block}
 .price i{font-size:.72rem;font-weight:700;font-style:normal;color:var(--dim)}
 .card-go{font-size:.74rem;color:var(--dim);opacity:0;transform:translateX(-6px);transition:.3s}
 .card:hover .card-go{opacity:1;transform:none}
@@ -183,9 +183,9 @@ p{margin:0}
 .panel-art{position:relative;display:grid;place-items:center;padding:1.5rem;
   background:radial-gradient(70% 60% at 50% 55%,rgba(255,60,146,.18),transparent 72%)}
 .panel-art img{position:absolute;filter:drop-shadow(0 26px 34px rgba(0,0,0,.6));will-change:transform}
-.panel-art .art-1{width:44%;transform:translate(-20%,-6%) rotate(-7deg);z-index:3}
-.panel-art .art-2{width:34%;transform:translate(26%,-22%) rotate(9deg);z-index:2}
-.panel-art .art-3{width:30%;transform:translate(6%,30%) rotate(5deg);z-index:1}
+.panel-art .art-1{width:38%;transform:translate(-30%,-4%) rotate(-8deg);z-index:3}
+.panel-art .art-2{width:24%;transform:translate(36%,-34%) rotate(11deg);z-index:2}
+.panel-art .art-3{width:22%;transform:translate(34%,34%) rotate(7deg);z-index:1}
 
 /* ---------- closing marquee ---------- */
 .closing{padding:clamp(2.5rem,6vw,4rem) 0;background:var(--navy);border-top:1px solid var(--line);overflow:hidden}
