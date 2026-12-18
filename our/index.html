@@ -107,16 +107,16 @@ h1,h2,h3{margin:0;line-height:1.12;letter-spacing:-.01em}
 /* ---------- depth products ---------- */
 .shelf{padding:clamp(3rem,7vw,6rem) 0 clamp(2rem,5vw,4rem);position:relative}
 .shelf-head{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;margin-bottom:2rem}
-.depth{perspective:1400px;display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.depth{perspective:1400px;display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;align-items:start}
 .pcard{background:linear-gradient(180deg,rgba(255,246,233,.07),rgba(255,246,233,.02));
   border:1px solid var(--line);border-radius:var(--r);padding:.85rem;display:flex;flex-direction:column;gap:.55rem;
   transform-style:preserve-3d;will-change:transform;
   transform:translateZ(calc(var(--d,0) * -260px)) rotateY(calc(var(--d,0) * -9deg)) scale(calc(1 - var(--d,0)*.14));
   opacity:calc(1 - var(--d,0)*.95);transition:transform .1s linear,border-color .2s}
 .pcard:hover{border-color:rgba(255,60,146,.5)}
-.pcard .ph{aspect-ratio:1;display:grid;place-items:center;background:radial-gradient(circle at 50% 60%,rgba(139,92,255,.22),transparent 70%);
+.pcard .ph{aspect-ratio:1;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 50% 60%,rgba(139,92,255,.22),transparent 70%);
   border-radius:12px}
-.pcard .ph img{width:78%;filter:drop-shadow(0 12px 22px rgba(0,0,0,.5))}
+.pcard .ph img{width:86%;max-height:86%;object-fit:contain;filter:drop-shadow(0 12px 22px rgba(0,0,0,.5))}
 .pcard .nm{font-size:.86rem;font-weight:800;line-height:1.35}
 .pcard .or{font-size:.7rem;color:var(--dim)}
 .pcard .pr{display:flex;align-items:baseline;gap:.45rem;margin-top:auto}
