@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سكاكر · سناكس مستوردة</title>
+<meta name="description" content="سكاكر — اكتشف الترند قبل ما يبقى ترند. سناكس مستوردة، توصيل القاهرة والجيزة.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#12060f;--bg2:#1c0a18;--pink:#ff2e88;--acid:#c6ff3d;--cream:#fff6ec;--muted:#cbb8c4;--card:#241021;--line:#3d1d36}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--cream);font-family:"Cairo",system-ui,sans-serif;letter-spacing:0;padding-bottom:74px}
+.en{font-family:"Space Grotesk",sans-serif;letter-spacing:.06em}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:0}
+.ticker{background:var(--pink);color:#fff;font-weight:800;font-size:13px;overflow:hidden;white-space:nowrap;padding:7px 0}
+.ticker div{display:inline-block;animation:tick 22s linear infinite}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(50%)}}
+header{position:sticky;top:0;z-index:50;background:rgba(18,6,15,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hrow{display:flex;align-items:center;gap:12px;padding:10px 16px;max-width:1200px;margin:auto}
+.logo{font-size:28px;font-weight:900;line-height:1}
+.logo span{color:var(--pink)}
+.logo small{display:block;font-size:10px;color:var(--acid);font-weight:700}
+.search{flex:1;display:flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 14px;gap:8px}
+.search input{flex:1;background:none;border:0;color:var(--cream);font-family:inherit;font-size:14px;outline:none;min-width:0}
+.cartbtn{background:var(--pink);color:#fff;font-weight:800;border-radius:999px;padding:9px 16px;position:relative}
+.cartbtn b{background:var(--acid);color:#111;border-radius:999px;padding:0 7px;margin-inline-start:5px}
+nav.chips{display:flex;gap:8px;overflow-x:auto;padding:0 16px 12px;max-width:1200px;margin:auto;scrollbar-width:none}
+.chip{background:var(--card);border:1px solid var(--line);color:var(--cream);border-radius:999px;padding:7px 14px;font-weight:700;font-size:13px;white-space:nowrap}
+.chip.on{background:var(--acid);color:#111;border-color:var(--acid)}
+.wrap{max-width:1200px;margin:auto;padding:0 16px}
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:16px;align-items:center;padding:26px 0 10px}
+.hero h1{font-size:clamp(34px,7vw,64px);font-weight:900;line-height:1.15}
+.hero h1 em{color:var(--pink);font-style:normal}
+.hero p{color:var(--muted);margin:10px 0 16px;font-size:16px}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.btn{background:var(--pink);color:#fff;font-weight:800;border-radius:999px;padding:12px 22px;display:inline-block}
+.btn.alt{background:transparent;border:2px solid var(--acid);color:var(--acid)}
+.heroimg{position:relative;min-height:220px}
+.heroimg img{position:absolute;max-height:230px;filter:drop-shadow(0 18px 24px rgba(0,0,0,.55))}
+.heroimg img:nth-child(1){inset-inline-start:0;top:0;transform:rotate(-7deg)}
+.heroimg img:nth-child(2){inset-inline-start:32%;top:26px;transform:rotate(5deg);z-index:2}
+.heroimg img:nth-child(3){inset-inline-end:0;top:0;transform:rotate(9deg)}
+.brands{display:flex;gap:22px;flex-wrap:wrap;padding:16px 0;border-block:1px solid var(--line);font-weight:700;color:#8f7486;font-size:19px}
+.brands span:hover{color:var(--pink)}
+h2{font-size:26px;font-weight:900;margin:26px 0 4px}
+.sub{color:var(--muted);font-size:14px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.card .ph{height:118px;display:flex;align-items:center;justify-content:center;border-radius:12px;background:radial-gradient(circle at 50% 65%,#3a1733,#1c0a18)}
+.card .ph img{max-height:112px;max-width:92%;object-fit:contain}
+.card .brand{font-size:11px;color:var(--acid);font-weight:700}
+.card h3{font-size:15px;font-weight:800;line-height:1.35}
+.card .meta{font-size:12px;color:var(--muted)}
+.row{display:flex;align-items:center;justify-content:space-between;margin-top:auto;gap:8px}
+.price{font-weight:900;font-size:17px;color:var(--pink);white-space:nowrap}
+.add{background:var(--acid);color:#111;font-weight:800;border-radius:999px;padding:8px 14px;font-size:13px}
+.add:active{transform:scale(.96)}
+.boxsec{background:linear-gradient(135deg,#2a0e24,#180a20);border:1px solid var(--line);border-radius:22px;padding:18px;margin-top:26px}
+.slots{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:12px 0}
+.slot{aspect-ratio:1;border:2px dashed #5a3350;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;color:#5a3350;overflow:hidden;background:rgba(0,0,0,.25)}
+.slot.full{border-style:solid;border-color:var(--acid)}
+.slot img{width:100%;height:100%;object-fit:contain;padding:5px}
+.progress{height:10px;background:#33142c;border-radius:999px;overflow:hidden;margin:8px 0}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--pink),var(--acid));width:0;transition:width .3s}
+textarea{width:100%;background:var(--card);border:1px solid var(--line);border-radius:14px;color:var(--cream);font-family:inherit;padding:11px;min-height:64px;resize:vertical}
+.boxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.boxcard{border-radius:20px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+.boxcard img{width:100%;height:150px;object-fit:cover}
+.boxcard .in{padding:14px}
+.origins{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.origin{border-radius:20px;padding:18px;min-height:170px;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;background-size:cover;background-position:center;position:relative;overflow:hidden}
+.origin::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,2,8,.92),rgba(10,2,8,.15))}
+.origin>*{position:relative}
+.origin h3{font-size:23px;font-weight:900}
+.origin p{color:#ecd9e5;font-size:14px}
+footer{border-top:1px solid var(--line);margin-top:34px;padding:24px 0 10px;color:var(--muted);font-size:14px}
+.wa{display:inline-block;background:#22c55e;color:#fff;font-weight:800;border-radius:999px;padding:10px 18px;margin:6px 0 6px 8px}
+.bottomnav{position:fixed;bottom:0;inset-inline:0;z-index:60;background:rgba(24,8,20,.97);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);text-align:center;padding:8px 0 calc(8px + env(safe-area-inset-bottom))}
+.bottomnav a,.bottomnav button{background:none;color:var(--cream);font-size:12px;font-weight:700}
+.bottomnav .ic{display:block;font-size:19px}
+.drawer{position:fixed;top:0;inset-inline-end:-105%;width:min(390px,92vw);height:100dvh;background:#1d0a19;z-index:80;transition:inset-inline-end .3s;display:flex;flex-direction:column;border-inline-start:1px solid var(--line)}
+.drawer.open{inset-inline-end:0}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:70;display:none}
+.scrim.on{display:block}
+.drawer header{position:static;display:flex;justify-content:space-between;align-items:center;padding:16px;background:none}
+.items{flex:1;overflow:auto;padding:0 16px}
+.item{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.item img{width:46px;height:46px;object-fit:contain}
+.item .n{flex:1;font-size:14px;font-weight:700}
+.qty{display:flex;align-items:center;gap:7px}
+.qty button{width:26px;height:26px;border-radius:50%;background:var(--card);color:var(--cream);font-weight:900}
+.dfoot{padding:16px;border-top:1px solid var(--line)}
+.total{display:flex;justify-content:space-between;font-weight:900;font-size:18px;margin:8px 0 12px}
+.empty{color:var(--muted);text-align:center;padding:34px 0}
+.toast{position:fixed;bottom:92px;inset-inline:0;margin:auto;width:max-content;max-width:90vw;background:var(--acid);color:#111;font-weight:800;border-radius:999px;padding:10px 20px;z-index:90;opacity:0;pointer-events:none;transition:.25s}
+.toast.on{opacity:1}
+@media(min-width:760px){body{padding-bottom:0}.bottomnav{display:none}}
+@media(max-width:640px){.hero{grid-template-columns:1fr}.heroimg{min-height:180px}.slots{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<div class="ticker"><div>توصيل 59 دقيقة في التجمع ومدينة نصر · باقي القاهرة والجيزة نفس اليوم · شحن مجاني فوق 999 ج.م · كاش أو كارت &nbsp;✦&nbsp; توصيل 59 دقيقة في التجمع ومدينة نصر · باقي القاهرة والجيزة نفس اليوم · شحن مجاني فوق 999 ج.م · كاش أو كارت &nbsp;✦&nbsp;</div></div>
+<header>
+  <div class="hrow">
+    <a class="logo" href="#">سكاكر<span>.</span><small>اكتشف الترند قبل ما يبقى ترند</small></a>
+    <label class="search">⌕<input id="q" type="search" placeholder="دوّر على بولداك، تاكيس، قهوة..."></label>
+    <button class="cartbtn" onclick="openCart()">السلة<b id="count">0</b></button>
+  </div>
+  <nav class="chips" id="chips"></nav>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <div class="en" style="color:var(--acid);font-size:12px">IMPORTED SNACKS · CAIRO &amp; GIZA</div>
+      <h1>كل اللي بتحبه من بره، <em>على بابك</em></h1>
+      <p>حاجة من كل حتة: كوريا وأمريكا وإيطاليا. اختار منتجاتك أو اعمل بوكسك بنفسك.</p>
+      <div class="cta"><a class="btn" href="#shop">اتسوق دلوقتي</a><a class="btn alt" href="#build">اعمل بوكسك</a></div>
+    </div>
+    <div class="heroimg">
+      <img src="assets/buldak-3x.webp" alt="Buldak 3x">
+      <img src="assets/takis-intense-nacho.webp" alt="Takis Nacho">
+      <img src="assets/buldak-carbonara.webp" alt="Buldak Carbonara">
+    </div>
+  </section>
+
+  <div class="brands en"><span>Buldak</span><span>Takis</span><span>Pringles</span><span>Samyang</span><span>Paldo</span><span>Lavazza</span><span>illy</span><span>Maltesers</span></div>
+
+  <h2 id="shop">دلوقتي في المحل</h2>
+  <p class="sub">أسعار تجريبية من معاينة 18 ديسمبر 2026 · التوصيل القاهرة والجيزة بس</p>
+  <section class="grid" id="grid"></section>
+  <p class="empty" id="nores" hidden>مفيش منتج بالاسم ده، جرّب كلمة تانية.</p>
+
+  <section class="boxsec" id="build">
+    <h2 style="margin-top:0">اعمل بوكسك <span class="en" style="color:var(--acid);font-size:15px">BUILD YOUR BOX</span></h2>
+    <p class="sub">اختار 6 منتجات من فوق بزر «للبوكس»، واكتب رسالة هدية لو البوكس لحد بتحبه.</p>
+    <div class="slots" id="slots"></div>
+    <div id="shipmsg" style="font-weight:700;font-size:14px"></div>
+    <div class="progress"><i id="bar"></i></div>
+    <textarea id="gift" placeholder="رسالة هدية (اختياري): كل سنة وانت طيب..."></textarea>
+    <div class="row" style="margin-top:12px">
+      <span class="price" id="boxtotal">0 ج.م</span>
+      <button class="btn" id="boxadd" onclick="addBox()">ضيف البوكس للسلة</button>
+    </div>
+  </section>
+
+  <h2>بوكس جاهز بدل ما تختار</h2>
+  <p class="sub">محتوى بوكس الجمعة بيتغير كل أسبوع حسب الترند.</p>
+  <section class="boxes">
+    <article class="boxcard"><img src="assets/candy-wall.webp" alt="رف سكاكر"><div class="in">
+      <h3>بوكس الجمعة</h3><p class="sub">تشكيلة الأسبوع من الترندات الجديدة.</p>
+      <div class="row"><span class="price">499 ج.م</span><button class="add" onclick="addById('friday')">ضيف للسلة</button></div></div></article>
+    <article class="boxcard"><img src="assets/buldak-shelf.webp" alt="رف بولداك"><div class="in">
+      <h3>بوكس الحار</h3><p class="sub">7 منتجات حارة لعشاق الحرارة.</p>
+      <div class="row"><span class="price">549 ج.م</span><button class="add" onclick="addById('spicy')">ضيف للسلة</button></div></div></article>
+  </section>
+
+  <h2>من كوريا لأمريكا لإيطاليا</h2>
+  <p class="sub">كل بلد بمنتجاتها وحكايتها.</p>
+  <section class="origins">
+    <article class="origin" style="background-image:url(assets/buldak-shelf.webp)"><div class="en" style="color:var(--acid)">01 / KOREA</div><h3>حرارة كوريا</h3><p>بولداك وساميانج وبالدو، نفس اللي بتشوفه في الفيديوهات بس على بابك.</p><button class="chip" onclick="filterTo('كوريا')">شوف منتجات كوريا</button></article>
+    <article class="origin" style="background-image:url(assets/candy-wall.webp)"><div class="en" style="color:var(--acid)">02 / USA</div><h3>حلو وحار</h3><p>تاكيس وبرينجلز من رف أمريكا للسطل بتاعك.</p><button class="chip" onclick="filterTo('أمريكا')">شوف منتجات أمريكا</button></article>
+    <article class="origin" style="background-image:url(assets/coffee-shelf.webp)"><div class="en" style="color:var(--acid)">03 / ITALY</div><h3>قهوة بجد</h3><p>لافازا وإيلي، حبة وحبة، وكبسولات لو عندك ماكينة.</p><button class="chip" onclick="filterTo('إيطاليا')">شوف منتجات إيطاليا</button></article>
+  </section>
+
+  <footer>
+    <div class="logo">سكاكر<span>.</span></div>
+    <p style="margin:10px 0">التجمع الخامس ومدينة نصر · توصيل القاهرة والجيزة · كاش أو كارت</p>
+    <a class="wa" target="_blank" rel="noopener" href="https://wa.me/201019980049?text=%D8%A3%D9%87%D9%84%D8%A7%20%D8%B3%D9%83%D8%A7%D9%83%D8%B1%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8">واتساب التجمع</a>
+    <a class="wa" target="_blank" rel="noopener" href="https://wa.me/201040677662?text=%D8%A3%D9%87%D9%84%D8%A7%20%D8%B3%D9%83%D8%A7%D9%83%D8%B1%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8">واتساب مدينة نصر</a>
+    <p style="margin-top:12px">موقع تجريبي للمعاينة، الأسعار والمنتجات للعرض.</p>
+  </footer>
+</main>
+
+<nav class="bottomnav">
+  <a href="#shop"><span class="ic">▦</span>المنتجات</a>
+  <a href="#build"><span class="ic">▣</span>اعمل بوكسك</a>
+  <button onclick="openCart()"><span class="ic">🛒</span>السلة</button>
+  <a target="_blank" rel="noopener" href="https://wa.me/201019980049"><span class="ic">✆</span>واتساب</a>
+</nav>
+
+<div class="scrim" id="scrim" onclick="closeCart()"></div>
+<aside class="drawer" id="drawer" aria-label="سلة التسوق">
+  <header><h2 style="margin:0">سلتك</h2><button class="chip" onclick="closeCart()">اقفل ✕</button></header>
+  <div class="items" id="items"></div>
+  <div class="dfoot">
+    <div id="cartship" style="font-size:14px;font-weight:700"></div>
+    <div class="progress"><i id="cartbar"></i></div>
+    <div class="total"><span>الإجمالي</span><span class="price" id="total">0 ج.م</span></div>
+    <button class="btn" style="width:100%" onclick="checkout('201019980049')">اطلب واتساب التجمع</button>
+    <button class="btn alt" style="width:100%;margin-top:8px" onclick="checkout('201040677662')">اطلب واتساب مدينة نصر</button>
+  </div>
+</aside>
+<div class="toast" id="toast"></div>
+
+<script>
+const P=[
+{id:'carb',n:'بولداك كاربونارا كريمي',en:'Buldak Cream Carbonara',brand:'Buldak',country:'كوريا',w:'140 جم',price:117,img:'assets/buldak-carbonara.webp'},
+{id:'quattro',n:'ساميانج كواترو تشيز',en:'Samyang Quattro Cheese',brand:'Samyang',country:'كوريا',w:'145 جم',price:108,img:'assets/buldak-quattro-cheese.webp'},
+{id:'x3',n:'بولداك 3 إكس حار',en:'Buldak 3x Spicy',brand:'Buldak',country:'كوريا',w:'140 جم',price:113,img:'assets/buldak-3x.webp'},
+{id:'x2',n:'بولداك 2 إكس حار',en:'Buldak 2x Spicy',brand:'Buldak',country:'كوريا',w:'140 جم',price:120,img:'assets/buldak-2x.webp'},
+{id:'hotcarb',n:'بولداك هوت كاربونارا',en:'Buldak Hot Carbonara',brand:'Buldak',country:'كوريا',w:'140 جم',price:122,img:'assets/buldak-original.webp'},
+{id:'rabokki',n:'بالدو رابوكي حار',en:'Paldo Rabokki',brand:'Paldo',country:'كوريا',w:'145 جم',price:98,img:'assets/paldo-loopy.webp'},
+{id:'fuego',n:'تاكيس ميني فويجو',en:'Takis Mini Fuego',brand:'Takis',country:'أمريكا',w:'35 جم',price:69,img:'assets/takis-mini-fuego.webp'},
+{id:'nacho',n:'تاكيس ناتشو',en:'Takis Intense Nacho',brand:'Takis',country:'أمريكا',w:'92 جم',price:220,img:'assets/takis-intense-nacho.webp'},
+{id:'blue',n:'تاكيس بلو هيت',en:'Takis Blue Heat',brand:'Takis',country:'أمريكا',w:'35 جم',price:69,img:'assets/takis-mini-blue-heat.webp'},
+{id:'pringles',n:'برينجلز حار',en:'Pringles Hot & Spicy',brand:'Pringles',country:'أمريكا',w:'40 جم',price:54,img:'assets/pringles-hot-spicy.webp'},
+{id:'lavazza',n:'لافازا أورو',en:'Lavazza Qualità Oro',brand:'Lavazza',country:'إيطاليا',w:'250 جم',price:629,img:'assets/lavazza.webp'},
+{id:'illy1',n:'إيلي توستاتو',en:'illy Tostato Forte',brand:'illy',country:'إيطاليا',w:'250 جم',price:521,img:'assets/coffee-shelf.webp'},
+{id:'illy2',n:'إيلي كلاسيكو كبسولات',en:'illy Classico Capsules',brand:'illy',country:'إيطاليا',w:'10 كبسولات',price:377,img:'assets/coffee-shelf.webp'},
+{id:'friday',n:'بوكس الجمعة',en:'Friday Box',brand:'Skaker',country:'بوكسات',w:'تشكيلة أسبوعية',price:499,img:'assets/candy-wall.webp',box:true},
+{id:'spicy',n:'بوكس الحار',en:'Spicy Box',brand:'Skaker',country:'بوكسات',w:'7 منتجات',price:549,img:'assets/buldak-shelf.webp',box:true}
+];
+const FREE=999, fmt=n=>n.toLocaleString('en-US')+' ج.م';
+let filter='الكل', cart={}, box=[];
+const cats=['الكل','كوريا','أمريكا','إيطاليا','بوكسات','Buldak','Takis','Lavazza','illy'];
+document.getElementById('chips').innerHTML=cats.map(c=>`<button class="chip${c===filter?' on':''}" data-c="${c}" onclick="filterTo('${c}')">${c}</button>`).join('');
+function filterTo(c){filter=c;document.querySelectorAll('.chip[data-c]').forEach(e=>e.classList.toggle('on',e.dataset.c===c));render();document.getElementById('shop').scrollIntoView({behavior:'smooth'})}
+function render(){
+  const q=document.getElementById('q').value.trim().toLowerCase();
+  const list=P.filter(p=>!p.box&&(filter==='الكل'||p.country===filter||p.brand===filter)&&(!q||(p.n+' '+p.en+' '+p.brand).toLowerCase().includes(q)));
+  document.getElementById('nores').hidden=list.length>0;
+  document.getElementById('grid').innerHTML=list.map(p=>`
+   <article class="card">
+     <div class="ph"><img loading="lazy" src="${p.img}" alt="${p.en}"></div>
+     <div class="brand en">${p.brand} · ${p.country}</div>
+     <h3>${p.n}</h3><div class="meta">${p.w}</div>
+     <div class="row"><span class="price">${fmt(p.price)}</span><button class="add" onclick="addById('${p.id}')">ضيف +</button></div>
+     <button class="chip" onclick="toBox('${p.id}')">للبوكس ▣</button>
+   </article>`).join('');
+}
+document.getElementById('q').addEventListener('input',render);
+function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),1800)}
+function addById(id){cart[id]=(cart[id]||0)+1;sync();toast('اتضاف للسلة ✓')}
+function toBox(id){
+  if(box.length>=6)return toast('البوكس كمل 6، شيل واحد الأول');
+  box.push(id);syncBox();toast(`في البوكس ${box.length} من 6`);
+  if(box.length===6)document.getElementById('build').scrollIntoView({behavior:'smooth'});
+}
+function syncBox(){
+  document.getElementById('slots').innerHTML=Array.from({length:6},(_,i)=>{
+    const p=P.find(x=>x.id===box[i]);
+    return p?`<button class="slot full" title="شيل ${p.n}" onclick="box.splice(${i},1);syncBox()"><img src="${p.img}" alt="${p.en}"></button>`:'<div class="slot">+</div>';
+  }).join('');
+  const total=box.reduce((s,id)=>s+P.find(p=>p.id===id).price,0);
+  document.getElementById('boxtotal').textContent=fmt(total);
+  shipUI(total,'shipmsg','bar');
+  document.getElementById('boxadd').textContent=box.length===6?'ضيف البوكس للسلة':`اختار ${6-box.length} كمان`;
+}
+function shipUI(total,msg,bar){
+  document.getElementById(bar).style.width=Math.min(100,total/FREE*100)+'%';
+  document.getElementById(msg).textContent=total>=FREE?'🎉 الشحن مجاني!':`فاضل ${fmt(FREE-total)} على الشحن المجاني (فوق ${fmt(FREE)})`;
+}
+function addBox(){
+  if(box.length<6)return toast('كمّل البوكس 6 منتجات الأول');
+  const gift=document.getElementById('gift').value.trim();
+  const id='custom-'+Date.now();
+  P.push({id,n:'بوكسي الخاص (6 منتجات)'+(gift?' + رسالة هدية':''),en:'Build Your Box',brand:'Skaker',country:'بوكسات',w:box.map(x=>P.find(p=>p.id===x).n).join('، ')+(gift?` | رسالة: ${gift}`:''),price:box.reduce((s,x)=>s+P.find(p=>p.id===x).price,0),img:'assets/candy-wall.webp',box:true});
+  cart[id]=1;box=[];document.getElementById('gift').value='';syncBox();sync();openCart();
+}
+function sync(){
+  const ids=Object.keys(cart).filter(id=>cart[id]>0);
+  document.getElementById('count').textContent=ids.reduce((s,id)=>s+cart[id],0);
+  const total=ids.reduce((s,id)=>s+P.find(p=>p.id===id).price*cart[id],0);
+  document.getElementById('total').textContent=fmt(total);
+  shipUI(total,'cartship','cartbar');
+  document.getElementById('items').innerHTML=ids.length?ids.map(id=>{const p=P.find(x=>x.id===id);return `
+   <div class="item"><img src="${p.img}" alt=""><div class="n">${p.n}<div class="meta" style="color:var(--muted);font-size:12px">${p.w}</div><span class="price" style="font-size:14px">${fmt(p.price*cart[id])}</span></div>
+   <div class="qty"><button onclick="chg('${id}',-1)">−</button>${cart[id]}<button onclick="chg('${id}',1)">+</button></div></div>`}).join('')
+   :'<p class="empty">السلة فاضية، ضيف حاجة حلوة أو حارة.</p>';
+}
+function chg(id,d){cart[id]+=d;if(cart[id]<=0)delete cart[id];sync()}
+function openCart(){document.getElementById('drawer').classList.add('open');document.getElementById('scrim').classList.add('on')}
+function closeCart(){document.getElementById('drawer').classList.remove('open');document.getElementById('scrim').classList.remove('on')}
+function checkout(num){
+  const ids=Object.keys(cart);
+  if(!ids.length)return toast('السلة فاضية');
+  const lines=ids.map(id=>{const p=P.find(x=>x.id===id);return `• ${p.n} ×${cart[id]} = ${fmt(p.price*cart[id])}`});
+  const total=ids.reduce((s,id)=>s+P.find(p=>p.id===id).price*cart[id],0);
+  const msg=`أهلا سكاكر، عايز أطلب:\n${lines.join('\n')}\nالإجمالي: ${fmt(total)}${total>=FREE?' (شحن مجاني)':''}`;
+  window.open('https://wa.me/'+num+'?text='+encodeURIComponent(msg),'_blank');
+}
+render();syncBox();sync();
+</script>
+</body>
+</html>
