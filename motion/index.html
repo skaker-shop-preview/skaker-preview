@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skaker · same site, ORBIT motion</title>
+<meta name="description" content="Motion mockup of the current skaker.shop home page: same layout, colours, type and products, with three ORBIT motions added.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a0618">
+<style>
+@font-face{font-family:Cairo;src:url(cairo-ar.woff2) format('woff2');font-weight:200 1000;font-display:swap;
+unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F,U+2010-2011,U+204F,U+2E41;}
+@font-face{font-family:Cairo;src:url(cairo-lat.woff2) format('woff2');font-weight:200 1000;font-display:swap;
+unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122;}
+@font-face{font-family:'Space Grotesk';src:url(sg.woff2) format('woff2');font-weight:300 700;font-display:swap;
+unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2190-2193;}
+
+:root{
+  --bg:#0a0618; --pink:#ff3c92; --lime:#b8ff3c; --cream:#fff6e9;
+  --line:rgba(255,246,233,.10); --dim:rgba(255,246,233,.58);
+  --card:#151024; --p:0;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--cream);font-family:Cairo,system-ui,sans-serif;font-size:15px;
+  -webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{margin:0;font-family:'Space Grotesk',Cairo,sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+p{margin:0}
+ul{margin:0;padding:0;list-style:none}
+.wrap{width:min(1170px,calc(100% - 2rem));margin-inline:auto}
+.pink{color:var(--pink)}
+.sec-h{font-size:clamp(1.7rem,4.2vw,3.1rem);font-weight:700}
+.sec-sub{margin-top:.5rem;color:var(--dim);font-size:.9rem}
+.sec-head{text-align:center;margin-bottom:clamp(1.4rem,3vw,2.4rem)}
+.drum .sec-head{margin-bottom:0;flex:none}
+
+/* ticker */
+.ticker{background:var(--pink);color:#1b0610;height:44px;display:flex;align-items:center;font-size:.8rem;font-weight:700}
+.ticker-in{display:flex;align-items:center;justify-content:space-between;gap:1rem;width:100%}
+.socials{display:flex;gap:.45rem}
+.socials span{width:24px;height:24px;border-radius:50%;background:rgba(27,6,16,.16);display:grid;place-items:center;font-size:.62rem;font-weight:800}
+.tick-mid{display:flex;gap:2.5rem;overflow:hidden;flex:1;justify-content:center}
+.tick-mid b{font-weight:800;white-space:nowrap}
+.tick-right{display:flex;gap:1rem;font-size:.74rem;font-weight:600;opacity:.85;white-space:nowrap}
+
+/* header */
+.hdr{padding:.7rem 0 .3rem;border-bottom:1px solid var(--line)}
+.hdr-row{display:flex;align-items:center;gap:1.2rem}
+.logo{background:var(--cream);border-radius:14px;padding:.45rem .7rem;flex:none}
+.logo img{height:34px;width:auto}
+.search{flex:1;position:relative}
+.search input{width:100%;height:44px;border-radius:999px;border:1px solid var(--line);background:#120d20;color:var(--cream);
+  padding:0 2.6rem 0 1.2rem;font-family:inherit;font-size:.86rem}
+.search svg{position:absolute;inset-inline-end:14px;top:12px;width:20px;height:20px;stroke:var(--dim)}
+.cart{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#120d20;display:grid;place-items:center;flex:none}
+.cart svg{width:20px;height:20px;stroke:var(--cream);fill:none;stroke-width:1.7}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:.45rem 0 .1rem;font-size:.82rem;font-weight:700}
+.nav-l{display:flex;gap:1.6rem;color:rgba(255,246,233,.8)}
+.nav-l a:hover{color:var(--lime)}
+.hot{background:var(--pink);color:#1b0610;border-radius:8px;padding:.42rem 1.1rem;font-weight:800}
+
+/* hero */
+.hero{position:relative;padding:clamp(1.6rem,4vw,3rem) 0 clamp(1.4rem,3vw,2.4rem);overflow:hidden}
+.hero-in{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:.5rem}
+.ghost{position:absolute;top:4%;left:50%;transform:translateX(-50%) scale(calc(.94 + var(--p)*.1));z-index:0;
+  font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(4rem,17vw,15rem);line-height:.8;
+  color:transparent;-webkit-text-stroke:2px rgba(255,246,233,.16);white-space:nowrap;pointer-events:none;will-change:transform}
+.hero-h{position:relative;z-index:1;font-size:clamp(1.5rem,3vw,2.1rem)}
+.hero-sub{position:relative;z-index:1;color:var(--dim);font-size:.92rem}
+.boxstage{position:relative;z-index:1;width:clamp(230px,32vw,420px);margin:clamp(.6rem,2vw,1.2rem) 0;
+  transform:translateY(calc(var(--p) * -34px)) scale(calc(1 + var(--p)*.05));will-change:transform}
+.boxstage img{width:100%;filter:drop-shadow(0 30px 50px rgba(0,0,0,.6))}
+.pill{display:inline-flex;align-items:center;gap:.5rem;border:1px solid rgba(255,246,233,.35);border-radius:999px;
+  padding:.45rem 1.1rem;font-size:.78rem;font-weight:800;position:relative;z-index:1}
+.pill i{font-style:normal;color:var(--cream)}
+.pull{font-size:.8rem;color:var(--dim);position:relative;z-index:1}
+.name-in{position:relative;z-index:1;width:min(430px,100%);height:42px;border-radius:10px;border:1px solid var(--line);
+  background:#120d20;color:var(--cream);text-align:center;font-family:inherit;font-size:.8rem;margin-top:.6rem}
+.worth{font-size:.78rem;color:var(--dim);position:relative;z-index:1}
+.worth b{color:var(--cream)}
+.cta-row{display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center;margin-top:.7rem;position:relative;z-index:1}
+.btn{border-radius:10px;padding:.8rem 2.2rem;font-weight:800;font-size:.88rem;font-family:inherit;border:0;cursor:pointer}
+.btn-open{background:linear-gradient(90deg,#ff3c92,#8b5cf6);color:#fff}
+.btn-buy{background:#ffd400;color:#1b1300}
+
+/* marquee */
+.mq{background:var(--pink);color:#fff;overflow:hidden;padding:.55rem 0;margin-top:.5rem}
+.mq-track{display:flex;width:max-content;gap:2rem;animation:marq 26s linear infinite}
+.mq-track span{font-family:'Space Grotesk',sans-serif;font-size:clamp(1.6rem,4vw,3rem);font-weight:700;white-space:nowrap;letter-spacing:-.01em}
+.mq-track em{opacity:.5;font-style:normal}
+@keyframes marq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* drum (motion 1) */
+.drum{position:relative;height:300vh;background:var(--bg)}
+.drum-in{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;gap:1.2rem;overflow:hidden;padding:5rem 0 3rem}
+.drum-list{display:flex;flex-direction:column;align-items:center;font-family:'Space Grotesk',sans-serif;font-weight:700;
+  font-size:clamp(1.5rem,4.6vw,3.4rem);line-height:1.12;transform:translateY(calc((.5 - var(--p)) * 66%));will-change:transform}
+.drum-word{position:relative;color:rgba(255,246,233,.12);white-space:nowrap}
+.drum-word b{position:absolute;inset:0;color:transparent;font-weight:700;
+  background:linear-gradient(90deg,var(--lime),var(--pink));-webkit-background-clip:text;background-clip:text;
+  clip-path:inset(0 0 0 calc(100% - var(--k) * 100%))}
+
+/* product rows */
+.sec{padding:clamp(2.2rem,5vw,3.6rem) 0}
+.deals{background:var(--bg)}
+.countdown{display:flex;gap:.5rem;justify-content:center;margin-bottom:1.4rem}
+.cd{background:#171128;border:1px solid var(--line);border-radius:8px;padding:.35rem .6rem;text-align:center;min-width:44px}
+.cd b{display:block;font-family:'Space Grotesk',sans-serif;font-size:1rem;line-height:1.1}
+.cd span{font-size:.56rem;color:var(--dim)}
+.row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(150px,1fr);gap:.7rem;overflow-x:auto;padding-bottom:.4rem;
+  perspective:1200px;scrollbar-width:none}
+.row::-webkit-scrollbar{display:none}
+.pcard{background:#120d20;border:1px solid var(--line);border-radius:12px;padding:.6rem;display:flex;flex-direction:column;gap:.35rem;
+  transform:translate3d(0,0,-260px) rotateY(-9deg) scale(.94);opacity:0;transform-style:preserve-3d;
+  transition:transform .9s cubic-bezier(.2,.7,.2,1),opacity .7s ease,border-color .3s;transition-delay:calc(var(--i)*55ms)}
+.pcard.in{transform:none;opacity:1}
+.pcard:hover{border-color:rgba(255,60,146,.5)}
+.pcard img{height:110px;width:100%;object-fit:contain;filter:drop-shadow(0 12px 16px rgba(0,0,0,.5))}
+.pcard .nm{font-size:.74rem;line-height:1.35;color:rgba(255,246,233,.85);min-height:2.7em}
+.pcard .pr{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:.95rem;white-space:nowrap}
+.pcard .pr s{color:rgba(255,246,233,.4);font-size:.72rem;margin-inline-start:.35rem;font-weight:500}
+
+/* boxes */
+.boxrow{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;perspective:1300px}
+.bcard{position:relative;border-radius:14px;overflow:hidden;background:#120d20;border:1px solid var(--line);min-height:300px;
+  display:flex;flex-direction:column;justify-content:space-between;
+  transform:translate3d(0,0,-300px) rotateY(8deg) scale(.95);opacity:0;
+  transition:transform .9s cubic-bezier(.2,.7,.2,1),opacity .7s ease;transition-delay:calc(var(--i)*90ms)}
+.bcard.in{transform:none;opacity:1}
+.bcard .art{position:absolute;inset:0;z-index:0;overflow:hidden}
+.bcard .art img{width:100%;height:100%;object-fit:cover;opacity:.9}
+.bcard .art::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#120d20 8%,rgba(18,13,32,.35) 60%,transparent)}
+.bcard .top{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:flex-start;padding:.8rem}
+.bcard .top b{font-size:.86rem}
+.badge{background:rgba(255,246,233,.12);border-radius:6px;padding:.2rem .5rem;font-size:.6rem;font-weight:800;letter-spacing:.02em}
+.bcard .bot{position:relative;z-index:1;padding:.8rem;display:flex;flex-direction:column;gap:.4rem}
+.bcard .pr{font-family:'Space Grotesk',sans-serif;font-size:1.25rem;font-weight:700;display:flex;align-items:baseline;gap:.4rem}
+.bcard .pr s{font-size:.72rem;color:var(--dim);font-weight:500}
+.save{background:var(--lime);color:#12200a;font-size:.62rem;font-weight:800;border-radius:5px;padding:.15rem .45rem;align-self:flex-start}
+.buy{background:var(--pink);color:#fff;border-radius:8px;padding:.55rem;text-align:center;font-size:.8rem;font-weight:800}
+.soon{background:rgba(255,246,233,.1);color:var(--dim);border-radius:8px;padding:.55rem;text-align:center;font-size:.8rem;font-weight:700}
+
+/* mosaic */
+.mosaic{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;perspective:1300px}
+.tile{border-radius:14px;overflow:hidden;border:1px solid var(--line);position:relative;
+  transform:translate3d(0,0,-280px) rotateY(-7deg) scale(.95);opacity:0;
+  transition:transform .9s cubic-bezier(.2,.7,.2,1),opacity .7s ease;transition-delay:calc(var(--i)*70ms)}
+.tile.in{transform:none;opacity:1}
+.tile img{width:100%;height:100%;object-fit:cover;display:block}
+.world{grid-template-columns:repeat(3,1fr)}
+
+/* promises */
+.promises{border-block:1px solid var(--line);padding:.8rem 0;margin:1rem 0}
+.prom-in{display:flex;align-items:center;justify-content:center;gap:clamp(.8rem,3vw,2.4rem);flex-wrap:wrap;font-size:.74rem;color:rgba(255,246,233,.8)}
+.prom-in span{display:inline-flex;align-items:center;gap:.4rem}
+.prom-in i{color:var(--pink);font-style:normal}
+.prom-btn{background:var(--pink);color:#fff;border-radius:8px;padding:.35rem .9rem;font-weight:800;font-size:.74rem}
+
+/* faq */
+.faq{max-width:760px;margin-inline:auto}
+.q{background:#120d20;border:1px solid var(--line);border-radius:10px;margin-bottom:.5rem;overflow:hidden}
+.q summary{cursor:pointer;list-style:none;padding:.85rem 1rem;font-weight:700;font-size:.85rem;display:flex;justify-content:space-between;gap:1rem}
+.q summary::-webkit-details-marker{display:none}
+.q summary::after{content:"+";color:var(--pink);font-weight:800}
+.q[open] summary::after{content:"–"}
+.q p{padding:0 1rem 1rem;color:var(--dim);font-size:.8rem;line-height:1.6}
+.faq-cta{display:block;text-align:center;background:var(--pink);color:#fff;border-radius:10px;padding:.8rem;font-weight:800;
+  font-size:.85rem;max-width:340px;margin:1.2rem auto 0}
+
+/* footer */
+.ft{border-top:1px solid var(--line);padding:2.4rem 0 1.4rem;margin-top:1rem}
+.ft-top{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:1.6rem}
+.news{background:linear-gradient(135deg,#1a1030,#2a0f2b);border:1px solid var(--line);border-radius:12px;padding:1rem}
+.news h4{font-size:1rem;margin-bottom:.35rem}
+.news p{font-size:.72rem;color:var(--dim);margin-bottom:.7rem}
+.news form{display:flex;gap:.4rem}
+.news input{flex:1;height:34px;border-radius:8px;border:1px solid var(--line);background:#0f0a1c;color:var(--cream);
+  padding:0 .7rem;font-family:inherit;font-size:.74rem}
+.news button{background:linear-gradient(90deg,#ff3c92,#8b5cf6);color:#fff;border:0;border-radius:8px;padding:0 1rem;font-weight:800;font-size:.74rem;font-family:inherit}
+.news small{display:block;margin-top:.5rem;font-size:.6rem;color:rgba(255,246,233,.4)}
+.fcol h5{margin:0 0 .6rem;font-size:.78rem;font-weight:800;color:rgba(255,246,233,.9)}
+.fcol a,.fcol span{display:block;font-size:.76rem;color:var(--dim);margin-bottom:.4rem}
+.pay{display:flex;gap:.4rem;margin-top:1.6rem}
+.pay span{background:var(--cream);border-radius:4px;height:26px;min-width:38px;display:grid;place-items:center;font-size:.6rem;font-weight:800;color:#1b0610}
+.ft-bot{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:1.4rem;font-size:.68rem;color:rgba(255,246,233,.45)}
+
+@media(max-width:900px){
+  .ft-top{grid-template-columns:1fr 1fr}
+  .mosaic,.world,.boxrow{grid-template-columns:repeat(2,1fr)}
+  .tick-right{display:none}
+  .search{display:none}
+  .row{grid-auto-columns:minmax(135px,1fr)}
+}
+@media(max-width:560px){
+  .mosaic,.world,.boxrow{grid-template-columns:1fr}
+  .ft-top{grid-template-columns:1fr}
+  .tick-mid b:nth-child(2){display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .mq-track{animation:none}
+  .pcard,.bcard,.tile{transform:none;opacity:1}
+  .ghost,.boxstage,.drum-list{transform:none}
+}
+</style>
+</head>
+<body>
+
+<div class="ticker"><div class="wrap ticker-in">
+  <div class="socials"><span>f</span><span>ig</span><span>tt</span></div>
+  <div class="tick-mid"><b>Free shipping for orders over 999</b><b>Free shipping for orders over 999</b></div>
+  <div class="tick-right"><span>terms and conditions</span><span>shipping policy</span><span>refund policy</span></div>
+</div></div>
+
+<header class="hdr">
+  <div class="wrap">
+    <div class="hdr-row">
+      <a class="logo" href="https://www.skaker.shop/" target="_blank" rel="noopener"><img src="logo.webp" alt="Skaker" width="278" height="264"></a>
+      <div class="search">
+        <input type="search" placeholder="What are you looking for?" aria-label="Search">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      </div>
+      <a class="cart" href="https://www.skaker.shop/" target="_blank" rel="noopener" aria-label="Cart">
+        <svg viewBox="0 0 24 24"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+      </a>
+    </div>
+    <nav class="nav">
+      <div class="nav-l"><a href="#bestsellers">Best Sellers</a><a href="#deals">Trending Now</a></div>
+      <a class="hot" href="#deals">Hot Deals</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero" data-range>
+  <div class="wrap hero-in">
+    <div class="ghost" aria-hidden="true">SNACKS</div>
+    <h1 class="hero-h"><span class="pink">Hey</span> friend</h1>
+    <p class="hero-sub">Open the snack box and watch what pops out</p>
+    <div class="boxstage"><img src="friday-box.webp" alt="Friday Box" width="560" height="560"></div>
+    <div class="pill"><span>FRIDAY BOX</span><i>499 EGP</i></div>
+    <p class="pull">Pull down and the box opens ↓</p>
+    <input class="name-in" type="text" placeholder="Your name (optional), so the box knows you">
+    <p class="worth"><b>6 items worth 654 EGP, save 155 EGP</b></p>
+    <p class="worth">Minimum order 499 EGP · 59-min delivery in 5th Settlement &amp; nearby areas</p>
+    <div class="cta-row">
+      <button class="btn btn-open">Open the box</button>
+      <button class="btn btn-buy">Buy now - 499 EGP</button>
+    </div>
+  </div>
+</section>
+
+<div class="mq"><div class="mq-track">
+  <span>WELCOME TO OUR STORE</span><em>✦</em><span>WELCOME TO OUR STORE</span><em>✦</em>
+  <span>WELCOME TO OUR STORE</span><em>✦</em><span>WELCOME TO OUR STORE</span><em>✦</em>
+</div></div>
+
+<section class="drum" data-range>
+  <div class="drum-in">
+    <div class="wrap sec-head" style="margin-bottom:0">
+      <h2 class="sec-h">The Shelf</h2>
+      <p class="sec-sub">Every brand we stock, rolling with the scroll — each name lights up as it passes.</p>
+    </div>
+    <ul class="drum-list"><li class="drum-word"><span>BULDAK</span><b aria-hidden="true">BULDAK</b></li><li class="drum-word"><span>TAKIS</span><b aria-hidden="true">TAKIS</b></li><li class="drum-word"><span>SAMYANG</span><b aria-hidden="true">SAMYANG</b></li><li class="drum-word"><span>PRINGLES</span><b aria-hidden="true">PRINGLES</b></li><li class="drum-word"><span>PALDO</span><b aria-hidden="true">PALDO</b></li><li class="drum-word"><span>LAVAZZA</span><b aria-hidden="true">LAVAZZA</b></li><li class="drum-word"><span>MALTESERS</span><b aria-hidden="true">MALTESERS</b></li></ul>
+  </div>
+</section>
+
+<section class="sec deals" id="deals">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="sec-h">Today's <span class="pink">Deals</span></h2>
+      <p class="sec-sub">Hand-picked products, swapped every 2 days</p>
+    </div>
+    <div class="countdown" id="cd">
+      <div class="cd"><b id="cd-d">00</b><span>Days</span></div>
+      <div class="cd"><b id="cd-h">00</b><span>Hrs</span></div>
+      <div class="cd"><b id="cd-m">00</b><span>Min</span></div>
+      <div class="cd"><b id="cd-s">00</b><span>Sec</span></div>
+    </div>
+    <div class="row">      <a class="pcard" style="--i:0" href="https://www.skaker.shop/products/carbonara-cream" target="_blank" rel="noopener">
+        <img src="carbonara-cream.webp" alt="Cream Carbonara Buldak Noodles" loading="lazy" decoding="async">
+        <span class="nm">Cream Carbonara Buldak Noodles</span>
+        <span class="pr">117 EGP<s>130 EGP</s></span>
+      </a>
+      <a class="pcard" style="--i:1" href="https://www.skaker.shop/products/carbonara-hot" target="_blank" rel="noopener">
+        <img src="carbonara-hot.webp" alt="Samyang Hot Carbonara & Chicken" loading="lazy" decoding="async">
+        <span class="nm">Samyang Hot Carbonara & Chicken</span>
+        <span class="pr">122 EGP<s>135 EGP</s></span>
+      </a>
+      <a class="pcard" style="--i:2" href="https://www.skaker.shop/products/quattro" target="_blank" rel="noopener">
+        <img src="quattro.webp" alt="Samyang Buldak Quattro Cheese Ramen" loading="lazy" decoding="async">
+        <span class="nm">Samyang Buldak Quattro Cheese Ramen</span>
+        <span class="pr">108 EGP<s>120 EGP</s></span>
+      </a>
+      <a class="pcard" style="--i:3" href="https://www.skaker.shop/products/lavazza" target="_blank" rel="noopener">
+        <img src="lavazza.webp" alt="Lavazza Qualita ORO Ground Coffee" loading="lazy" decoding="async">
+        <span class="nm">Lavazza Qualita ORO Ground Coffee</span>
+        <span class="pr">629 EGP<s>699 EGP</s></span>
+      </a>
+      <a class="pcard" style="--i:4" href="https://www.skaker.shop/products/buldak-3x" target="_blank" rel="noopener">
+        <img src="buldak-3x.webp" alt="Samyang Buldak 3x Spicy Ramen" loading="lazy" decoding="async">
+        <span class="nm">Samyang Buldak 3x Spicy Ramen</span>
+        <span class="pr">113 EGP<s>125 EGP</s></span>
+      </a>
+      <a class="pcard" style="--i:5" href="https://www.skaker.shop/products/illy-forte" target="_blank" rel="noopener">
+        <img src="illy-forte.webp" alt="illy Tostato Forte Ground Coffee Can" loading="lazy" decoding="async">
+        <span class="nm">illy Tostato Forte Ground Coffee Can</span>
+        <span class="pr">521 EGP<s>579 EGP</s></span>
+      </a></div>
+  </div>
+</section>
+
+<section class="sec" id="bestsellers">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="sec-h">Best <span class="pink">Sellers</span></h2>
+      <p class="sec-sub">What everyone keeps coming back for</p>
+    </div>
+    <div class="row">      <a class="pcard" style="--i:0" href="https://www.skaker.shop/products/carbonara-cream" target="_blank" rel="noopener">
+        <img src="carbonara-cream.webp" alt="Cream Carbonara Buldak Noodles" loading="lazy" decoding="async">
+        <span class="nm">Cream Carbonara Buldak Noodles</span>
+        <span class="pr">117 EGP<s>130 EGP</s></span>
+      </a>
+      <a class="pcard" style="--i:1" href="https://www.skaker.shop/products/carbonara-hot" target="_blank" rel="noopener">
+        <img src="carbonara-hot.webp" alt="Samyang Hot Carbonara & Chicken" loading="lazy" decoding="async">
+        <span class="nm">Samyang Hot Carbonara & Chicken</span>
+        <span class="pr">122 EGP<s>135 EGP</s></span>
+      </a>
+      <a class="pcard" style="--i:2" href="https://www.skaker.shop/products/quattro" target="_blank" rel="noopener">
+        <img src="quattro.webp" alt="Samyang Buldak Quattro Cheese Ramen" loading="lazy" decoding="async">
+        <span class="nm">Samyang Buldak Quattro Cheese Ramen</span>
+        <span class="pr">108 EGP<s>120 EGP</s></span>
+      </a>
+      <a class="pcard" style="--i:3" href="https://www.skaker.shop/products/lavazza" target="_blank" rel="noopener">
+        <img src="lavazza.webp" alt="Lavazza Qualita ORO Ground Coffee" loading="lazy" decoding="async">
+        <span class="nm">Lavazza Qualita ORO Ground Coffee</span>
+        <span class="pr">629 EGP<s>699 EGP</s></span>
+      </a>
+      <a class="pcard" style="--i:4" href="https://www.skaker.shop/products/buldak-3x" target="_blank" rel="noopener">
+        <img src="buldak-3x.webp" alt="Samyang Buldak 3x Spicy Ramen" loading="lazy" decoding="async">
+        <span class="nm">Samyang Buldak 3x Spicy Ramen</span>
+        <span class="pr">113 EGP<s>125 EGP</s></span>
+      </a>
+      <a class="pcard" style="--i:5" href="https://www.skaker.shop/products/illy-forte" target="_blank" rel="noopener">
+        <img src="illy-forte.webp" alt="illy Tostato Forte Ground Coffee Can" loading="lazy" decoding="async">
+        <span class="nm">illy Tostato Forte Ground Coffee Can</span>
+        <span class="pr">521 EGP<s>579 EGP</s></span>
+      </a>
+      <a class="pcard" style="--i:6" href="https://www.skaker.shop/products/maltesers" target="_blank" rel="noopener">
+        <img src="maltesers.webp" alt="Maltesers Instant Hot Chocolate 140g" loading="lazy" decoding="async">
+        <span class="nm">Maltesers Instant Hot Chocolate 140g</span>
+        <span class="pr">224 EGP<s>249 EGP</s></span>
+      </a>
+      <a class="pcard" style="--i:7" href="https://www.skaker.shop/products/starbucks" target="_blank" rel="noopener">
+        <img src="starbucks.webp" alt="Starbucks Breakfast Blend Nespresso" loading="lazy" decoding="async">
+        <span class="nm">Starbucks Breakfast Blend Nespresso</span>
+        <span class="pr">449 EGP<s>499 EGP</s></span>
+      </a></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="sec-h">Ready-made <span class="pink">Boxes</span></h2>
+      <p class="sec-sub">New contents every Friday</p>
+    </div>
+    <div class="boxrow">
+      <a class="bcard" style="--i:0" href="https://www.skaker.shop/products/friday-box" target="_blank" rel="noopener">
+        <div class="art"><img src="friday-box.webp" alt="Friday Box"></div>
+        <div class="top"><b>Friday Box</b><span class="badge">6 REAL SNACKS</span></div>
+        <div class="bot">
+          <div class="pr"><s>Worth 654 EGP</s> 499 EGP</div>
+          <span class="save">You save 155 EGP</span>
+          <span class="buy">Buy now</span>
+        </div>
+      </a>
+      <a class="bcard" style="--i:1" href="https://www.skaker.shop/products/spicy-box" target="_blank" rel="noopener">
+        <div class="art"><img src="spicy-box.webp" alt="Spicy Box"></div>
+        <div class="top"><b>Spicy Box</b><span class="badge">7 REAL SNACKS</span></div>
+        <div class="bot">
+          <div class="pr"><s>Worth 697 EGP</s> 549 EGP</div>
+          <span class="save">You save 148 EGP</span>
+          <span class="buy">Buy now</span>
+        </div>
+      </a>
+      <a class="bcard" style="--i:2" href="https://www.skaker.shop/" target="_blank" rel="noopener">
+        <div class="art"><img src="skaker-box.webp" alt="Skaker Box"></div>
+        <div class="top"><b>Skaker Box</b><span class="badge">COMING SOON</span></div>
+        <div class="bot"><div class="pr">Coming soon</div><span class="soon">Not on sale yet</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="sec-h">Shop By <span class="pink">Mood</span></h2>
+      <p class="sec-sub">Find the perfect snacks for every craving</p>
+    </div>
+    <div class="mosaic">
+      <a class="tile" style="--i:0" href="https://www.skaker.shop/" target="_blank" rel="noopener"><img src="mood-spicy.webp" alt="Spicy"></a>
+      <a class="tile" style="--i:1" href="https://www.skaker.shop/" target="_blank" rel="noopener"><img src="mood-coffee.webp" alt="Coffee Time"></a>
+      <a class="tile" style="--i:2" href="https://www.skaker.shop/" target="_blank" rel="noopener"><img src="mood-chocolate.webp" alt="Chocolate Fix"></a>
+      <a class="tile" style="--i:3" href="https://www.skaker.shop/" target="_blank" rel="noopener"><img src="mood-candy.webp" alt="Candy &amp; Sweets"></a>
+      <a class="tile" style="--i:4" href="https://www.skaker.shop/" target="_blank" rel="noopener"><img src="mood-drinks.webp" alt="Drinks &amp; Energy"></a>
+      <a class="tile" style="--i:5" href="https://www.skaker.shop/" target="_blank" rel="noopener"><img src="mood-fit.webp" alt="Fit &amp; Protein"></a>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="sec-h">Discover The <span class="pink">World</span></h2>
+      <p class="sec-sub">Explore every craving from around the globe</p>
+    </div>
+    <div class="mosaic world">
+      <a class="tile" style="--i:0" href="https://www.skaker.shop/" target="_blank" rel="noopener"><img src="world-korea.webp" alt="Korea"></a>
+      <a class="tile" style="--i:1" href="https://www.skaker.shop/" target="_blank" rel="noopener"><img src="world-usa.webp" alt="USA"></a>
+      <a class="tile" style="--i:2" href="https://www.skaker.shop/" target="_blank" rel="noopener"><img src="world-uk.webp" alt="UK"></a>
+    </div>
+  </div>
+</section>
+
+<div class="promises"><div class="wrap prom-in">
+  <span><i>●</i> 59-min delivery in 5th Settlement &amp; nearby areas</span>
+  <span><i>●</i> 24/7 WhatsApp support</span>
+  <span><i>●</i> Easy exchange &amp; returns</span>
+  <span><i>●</i> Free shipping over 999 EGP</span>
+  <a class="prom-btn" href="https://www.skaker.shop/" target="_blank" rel="noopener">تسوق الآن</a>
+</div></div>
+
+<section class="sec" id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="sec-h">Quick <span class="pink">Answers</span></h2>
+      <p class="sec-sub">What people ask us most</p>
+    </div>
+    <div class="faq">
+      <details class="q" open><summary>How fast is delivery?</summary><p>Delivery in 5th Settlement and nearby areas: within 59 minutes. Rest of Cairo and Giza: same day. Other governorates are shipped with a courier, details are on the shipping policy page.</p></details>
+      <details class="q"><summary>How can I pay?</summary><p>Cash on delivery, or card through our payment page with 10% off the products.</p></details>
+      <details class="q"><summary>Can I return or exchange?</summary><p>Yes, in original condition and with approval within 3 business days.</p></details>
+      <details class="q"><summary>What is the minimum order?</summary><p>499 EGP.</p></details>
+      <details class="q"><summary>Need help with my order?</summary><p>Message us on WhatsApp any time, 24/7.</p></details>
+    </div>
+    <a class="faq-cta" href="https://wa.me/201040677662" target="_blank" rel="noopener">Chat with us on WhatsApp</a>
+  </div>
+</section>
+</main>
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft-top">
+      <div class="news">
+        <h4>Get 10% Off Your First Order</h4>
+        <p>Join Skaker list for new drops, spicy picks and exclusive offers</p>
+        <form onsubmit="return false"><input type="email" placeholder="Enter your email"><button>Sign Up</button></form>
+        <small>By subscribing you agree to the Terms of Service and Privacy Policy.</small>
+      </div>
+      <div class="fcol"><h5>Pages</h5><a href="#">terms and conditions</a><a href="#">shipping policy</a><a href="#">refund policy</a><a href="#">privacy policy</a></div>
+      <div class="fcol"><h5>Shop</h5><a href="#bestsellers">Best Sellers</a><a href="#deals">Hot Deals</a></div>
+      <div class="fcol"><h5>Contact Us</h5><span>skakerstore@gmail.com</span><span>5th settlement</span></div>
+    </div>
+    <div class="pay"><span>Mastercard</span><span>VISA</span><span>meeza</span><span>Paymob</span></div>
+    <div class="ft-bot">
+      <span>© 2026, سكاكر | Skaker — سناكس وحلويات مستوردة في القاهرة والجيزة. All Rights Reserved</span>
+      <span>Motion mockup — same site, ORBIT motions added. Prices and images from skaker.shop, 18 Dec 2026.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var secs=[].slice.call(document.querySelectorAll('[data-range]'));
+  var words=[].slice.call(document.querySelectorAll('.drum-word'));
+  function clamp(v){return v<0?0:(v>1?1:v);}
+  function update(){
+    var vh=window.innerHeight||900;
+    if(reduce){secs.forEach(function(s){s.style.setProperty('--p','1')});words.forEach(function(w){w.style.setProperty('--k','1')});return;}
+    secs.forEach(function(s){
+      var r=s.getBoundingClientRect(), span=Math.max(r.height-vh,1);
+      s.style.setProperty('--p',clamp(-r.top/span).toFixed(4));
+    });
+    words.forEach(function(w){
+      var r=w.getBoundingClientRect();
+      w.style.setProperty('--k',clamp((vh*0.60-r.top)/(vh*0.34)).toFixed(4));
+    });
+  }
+  var raf=null;
+  function onScroll(){ if(raf!==null)return; raf=requestAnimationFrame(function(){raf=null;update()}); }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  window.addEventListener('resize',onScroll,{passive:true});
+  update();
+  var els=[].slice.call(document.querySelectorAll('.pcard,.bcard,.tile'));
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1,rootMargin:'0px 0px -4% 0px'});
+    els.forEach(function(e){io.observe(e)});
+  }else{els.forEach(function(e){e.classList.add('in')})}
+
+  // countdown to the next deals swap (every 2 days from 2026-12-18 Cairo midnight)
+  function pad(n){return n<10?'0'+n:''+n}
+  function tick(){
+    var base=Date.UTC(2026,11,18,22,0,0); // 18 Dec 2026 00:00 Cairo (UTC+2)
+    var period=2*24*3600*1000;
+    var now=Date.now();
+    var k=Math.floor((now-base)/period)+1;
+    var target=base+k*period;
+    var d=Math.max(0,target-now);
+    var s=Math.floor(d/1000);
+    var el=function(id){return document.getElementById(id)};
+    if(!el('cd-s'))return;
+    el('cd-d').textContent=pad(Math.floor(s/86400));
+    el('cd-h').textContent=pad(Math.floor(s%86400/3600));
+    el('cd-m').textContent=pad(Math.floor(s%3600/60));
+    el('cd-s').textContent=pad(s%60);
+  }
+  tick(); setInterval(tick,1000);
+})();
+</script>
+</body>
+</html>
